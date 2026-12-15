@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קורס Google Forms</title>
+<meta name="claude:search" content="קורס מקיף בעברית על Google Forms מהבסיס ועד למתקדמים, מותאם למורים ולסטודנטים להוראה. אחד-עשר פרקים עם צילומי מסך אמיתיים, פטנטים, סימולטור אינטראקטיבי של Google Forms עם משימות לכל פרק, ובוחן בסוף כל פרק. כולל פרק על בניית חדר בריחה. כולל סוגי שאלות, עיצוב, הסתעפות, אימות תשובות, בחנים וציונים, שיתוף, ניתוח תשובות ו-Gemini.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="sim.css">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0ebf8,#16112a);--card:light-dark(#fff,#221a3d);--ink:light-dark(#1d1530,#efeaff);--mute:light-dark(#5b5470,#b7aed3);--pur:#673ab7;--pur2:light-dark(#4e2a91,#b89cf0);--acc:#f6b400;--line:light-dark(#ddd3ef,#3a2f5e);--ok:light-dark(#137333,#7fd99a);--bad:light-dark(#b3261e,#ff9a92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rubik,Assistant,sans-serif;line-height:1.15;margin:0 0 .5em}
+a{color:var(--pur2)}code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:light-dark(#efe8fb,#2f2550);padding:1px 6px;border-radius:5px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pur);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-block:44px 52px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05}
+.hero p{font-size:19px;color:#e9e0fb;max-width:34em}
+.hero .shot{border-radius:14px;overflow:hidden;box-shadow:0 24px 60px #0006;border:6px solid #fff;background:#fff}
+.hero .shot img{display:block;width:100%}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 26px}
+.stats b{display:block;font:800 30px Rubik,sans-serif;color:var(--acc)}
+.stats span{font-size:15px;color:#e9e0fb}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1d1530;border:0;border-radius:999px;padding:12px 26px;font-weight:700;font-size:18px;text-decoration:none;min-height:48px}
+.prog{margin-top:22px;font-size:15px;color:#e9e0fb}
+.bar{height:10px;background:#ffffff30;border-radius:9px;overflow:hidden;margin-top:6px;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:30px 36px}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Google Forms מהבסיס ועד למתקדמים</h1>
+   <p>קורס מעשי למורים ולסטודנטים להוראה: בונים טפסים, סקרים ובחנים עם בדיקה אוטומטית, ומנתחים את התשובות. כל צילומי המסך צולמו בממשק בעברית.</p>
+   <div class="stats"><div><b>11</b><span>פרקים</span></div><div><b>58</b><span>צילומי מסך</span></div><div><b>11</b><span>תרגולים בסימולטור</span></div><div><b>73</b><span>שאלות בוחן</span></div></div>
+   <a class="go" href="#m1">להתחיל ללמוד ←</a>
+   <div class="prog"><span id="progTxt">עוד לא סיימתם אף פרק</span><div class="bar"><i id="progBar"></i></div></div>
+  </div>
+  <div class="shot"><img src="img/22-form-with-header.jpg" alt="טופס Google Forms בעברית עם תמונת כותרת צבעונית: שאלון היכרות לפתיחת שנה בכיתה י'"></div>
+ </div>
+</header>
+
+<style>
+nav.mods{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.mods .scroll{display:flex;gap:6px;padding:10px 18px;max-width:1100px;margin:0 auto;scrollbar-width:thin}
+nav.mods a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center;gap:6px;border:1px solid var(--line)}
+nav.mods a.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+nav.mods a.done::after{content:"✓";color:var(--ok);font-weight:800}
+nav.mods a.on.done::after{color:var(--acc)}
+</style>
+<nav class="mods" aria-label="פרקי הקורס"><div class="scroll" id="nav">
+ <a href="#home">מבוא</a><a href="#m1">1. צעדים ראשונים</a><a href="#m2">2. סוגי שאלות</a><a href="#m3">3. עיצוב</a><a href="#m4">4. סעיפים והסתעפות</a><a href="#m5">5. אימות תשובות</a><a href="#m6">6. בחנים וציונים</a><a href="#m7">7. הגדרות</a><a href="#m8">8. פרסום ושיתוף</a><a href="#m9">9. ניתוח תשובות</a><a href="#m10">10. מתקדמים ופטנטים</a><a href="#m11">11. חדר בריחה</a><a href="#final">בוחן מסכם</a>
+</div></nav>
+
+<style>
+main{padding-block:34px 60px}
+section.mod{display:none}section.mod.show{display:block}
+.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;border-bottom:3px solid var(--pur);padding-bottom:14px;margin-bottom:26px}
+.mhead h2{font-size:clamp(30px,4vw,42px);margin:0}
+.mhead .meta{color:var(--mute);font-size:15px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:26px}
+.goal h4{margin:0 0 6px;color:var(--pur2)}
+.goal ul{margin:0;padding-inline-start:20px}
+h3{font-size:25px;margin-top:38px;color:var(--pur2)}
+.txt{max-width:70ch}
+figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;max-width:820px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+figcaption{font-size:15px;color:var(--mute);padding:8px 4px 2px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;max-width:1000px}
+.duo figure{margin:8px 0}
+.tip,.warn,.do{border-radius:14px;padding:14px 18px 14px;margin:20px 0;max-width:780px;border:1px solid}
+.tip{background:light-dark(#fff6d6,#3a3016);border-color:light-dark(#f1d27a,#6b5822)}
+.tip b:first-child,.warn b:first-child,.do b:first-child{display:block;font-family:Rubik,sans-serif;margin-bottom:2px}
+.warn{background:light-dark(#fdecea,#3d1c1a);border-color:light-dark(#f4b8b2,#7a3732)}
+.do{background:light-dark(#e8f5ec,#16301f);border-color:light-dark(#a8d9b6,#2f6b41)}
+.do ol{margin:6px 0 0;padding-inline-start:22px}
+table{border-collapse:collapse;width:100%;max-width:900px;background:var(--card);border-radius:12px;overflow:hidden;font-size:16px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:light-dark(#ede4fb,#2c2250);font-family:Rubik,sans-serif;font-weight:600}
+pre{background:#1d1530;color:#efeaff;padding:16px;border-radius:12px;direction:ltr;text-align:left;font-size:14px;line-height:1.5;max-width:820px}
+.codebox{position:relative;max-width:820px}.codebox button{position:absolute;top:8px;left:8px;background:var(--acc);border:0;border-radius:8px;padding:4px 12px;font-weight:700;min-height:34px}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:4px 46px 10px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font:700 15px Rubik,sans-serif}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="mod" id="home">
+ <div class="mhead"><h2>איך הקורס בנוי</h2><span class="meta">כ-6 שעות למידה, בקצב שלכם</span></div>
+ <div class="txt">
+ <p>Google Forms הוא הכלי החינמי של Google לבניית טפסים, סקרים ובחנים. התשובות נאספות אוטומטית, מוצגות בגרפים ואפשר להעביר אותן לגיליון Google Sheets. למורים זה אחד הכלים השימושיים ביותר: שאלון היכרות, כרטיס יציאה בסוף שיעור, בוחן עם בדיקה אוטומטית, טופס הרשמה לטיול ואישורי הורים.</p>
+ <p>כל פרק בנוי מאותם חלקים:</p>
+ </div>
+ <ol class="steps">
+  <li><b>מטרות הפרק:</b> מה תדעו לעשות בסופו.</li>
+  <li><b>הסבר וצילומי מסך:</b> כל הצילומים נלקחו מ-Google Forms אמיתי עם ממשק בעברית. לחיצה על צילום מגדילה אותו.</li>
+  <li><b>פטנטים (בצהוב) ואזהרות (באדום):</b> מה שחוסך זמן ומה שכדאי להיזהר ממנו.</li>
+  <li><b>תרגול מעשי (בירוק):</b> משימה קצרה שעושים בחשבון שלכם.</li>
+  <li><b>תרגול בסימולטור:</b> עורך דמה שנראה ומתנהג כמו Google Forms. מבצעים בו משימות, והוא בודק כל אחת ומסמן ✓. אפשר לטעות ולהתחיל מחדש בלי לגעת בחשבון האמיתי.</li>
+  <li><b>בוחן קצר:</b> 5–7 שאלות. עם 80% ומעלה הפרק מסומן כ"הושלם".</li>
+ </ol>
+ <div class="tip"><b>לפני שמתחילים</b>צריך רק חשבון Google (Gmail או חשבון של בית הספר). פותחים את <a href="https://forms.google.com">forms.google.com</a> בטאב נוסף ועובדים לצד הקורס. אם הממשק שלכם באנגלית, משנים שפה בהגדרות חשבון Google תחת "שפה".</div>
+ <h3>שני טפסי הדוגמה שליוו את הצילומים</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/23-preview.jpg" alt="תצוגה מקדימה של שאלון היכרות לכיתה י'"><figcaption><b>שאלון היכרות – פתיחת שנה בכיתה י'</b>: סקר עם כל סוגי השאלות, עיצוב, סעיפים והסתעפות.</figcaption></figure>
+  <figure><img loading="lazy" src="img/55-quiz-respondent.jpg" alt="בוחן על מחזור המים כפי שהתלמיד רואה אותו"><figcaption><b>בוחן קצר על מחזור המים לכיתה ה'</b>: בוחן שנוצר עם Gemini, עם מפתח תשובות, ניקוד ומשוב.</figcaption></figure>
+ </div>
+ <p><a class="go" href="#m1">לפרק 1 ←</a></p>
+</section>
+
+<!-- ============ M1 ============ -->
+<section class="mod" id="m1">
+ <div class="mhead"><h2>1. צעדים ראשונים</h2><span class="meta">רמה: בסיס · כ-25 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>ליצור טופס חדש ולתת לו שם</li><li>להתמצא בעורך: סרגל עליון, לשוניות, סרגל כלים צדי וכרטיס שאלה</li><li>להבין איפה הטופס נשמר ומה ההבדל בין שם הקובץ לכותרת הטופס</li></ul></div>
+
+ <h3>יוצרים טופס חדש</h3>
+ <div class="txt"><p>נכנסים ל-<a href="https://forms.google.com">forms.google.com</a>. למעלה מופיע "התחלת טופס חדש" עם כפתור <b>+</b> צבעוני, ומתחתיו "טפסים אחרונים". אפשר להגיע לאותו מקום גם מ-Google Drive: <b>חדש ← עוד ← Google Forms</b>.</p></div>
+ <figure><img loading="lazy" src="img/01-home.jpg" alt="מסך הבית של Google Forms"><figcaption>מסך הבית. לוחצים על + כדי לפתוח טופס ריק. (הטפסים הקיימים בחשבון טושטשו.)</figcaption></figure>
+ <div class="txt"><p>בחשבונות שיש בהם Gemini, פותח טופס חדש חלון "שנתחיל ליצור?". אפשר לתאר בו במילים את הטופס ו-Gemini יכין טיוטה (נלמד על זה בפרק 10), או לסגור אותו ב-X ולהתחיל מטופס ריק.</p></div>
+ <figure><img loading="lazy" src="img/02-gemini.jpg" alt="חלון Gemini בפתיחת טופס חדש"><figcaption>חלון הפתיחה של Gemini. כדי להתחיל מטופס ריק סוגרים אותו ב-X (בפינה השמאלית העליונה).</figcaption></figure>
+
+ <h3>סיור בעורך</h3>
+ <figure><img loading="lazy" src="img/03-editor-empty.jpg" alt="עורך טופס ריק"><figcaption>טופס ריק בעורך: כותרת, תיאור ושאלה ראשונה מסוג "בחירה מרובה".</figcaption></figure>
+ <table class="stack"><thead><tr><th>אזור</th><th>מה יש בו</th></tr></thead><tbody>
+  <tr><td>סרגל עליון (מימין)</td><td>שם הקובץ, כוכב (מועדפים), תיקייה (העברה לתיקייה ב-Drive) וחיווי "כל השינויים נשמרו ב-Drive".</td></tr>
+  <tr><td>סרגל עליון (משמאל)</td><td>עיצוב (פלטה), תצוגה מקדימה (עין), ביטול וביצוע חוזר, קישור, הוספת שותפים, כפתור <b>פרסום</b> ותפריט ⋮.</td></tr>
+  <tr><td>לשוניות</td><td><b>שאלות</b> לבניית הטופס, <b>תשובות</b> לצפייה בתוצאות, <b>הגדרות</b> לבוחן ולאיסוף התשובות.</td></tr>
+  <tr><td>סרגל כלים צדי</td><td>מלמעלה למטה: הוספת שאלה, ייבוא שאלות, הוספת כותרת ותיאור, תמונה, סרטון, הוספת סעיף. בחלק מהחשבונות מופיע מעליו כפתור Gemini.</td></tr>
+ </tbody></table>
+ <figure><img loading="lazy" src="img/04-question-card.jpg" alt="כרטיס שאלה פעיל"><figcaption>כרטיס שאלה פעיל: כותרת השאלה, כפתור תמונה, בחירת סוג שאלה, אפשרויות, ולמטה שכפול, מחיקה, מתג "חובה" ותפריט ⋮.</figcaption></figure>
+
+ <h3>שמירה, שם קובץ וכותרת</h3>
+ <div class="txt"><p>אין כפתור "שמירה": כל שינוי נשמר אוטומטית ב-Google Drive. שימו לב שיש לטופס <b>שני שמות</b>: כותרת הטופס, שהמשיבים רואים, ושם הקובץ ב-Drive (למעלה מימין). בטופס הדוגמה שינינו את הכותרת ל"שאלון היכרות", ושם הקובץ נשאר "טופס ללא כותרת".</p></div>
+ <figure><img loading="lazy" src="img/22-form-with-header.jpg" alt="הכותרת שונה, שם הקובץ עדיין טופס ללא כותרת"><figcaption>למעלה עדיין כתוב "טופס ללא כותרת", אבל בגוף הטופס הכותרת כבר "שאלון היכרות – פתיחת שנה בכיתה י'".</figcaption></figure>
+ <div class="tip"><b>פטנט: שם קובץ מסודר</b>לוחצים על שם הקובץ למעלה ונותנים שם עם מבנה קבוע, למשל <code>י'2 | היסטוריה | בוחן מהפכה צרפתית | 2026</code>. כך מוצאים כל טופס בחיפוש ב-Drive גם אחרי שנה.</div>
+ <div class="tip"><b>פטנט: תיקייה לכל כיתה</b>אייקון התיקייה שליד השם מעביר את הטופס לתיקייה ב-Drive בלי לצאת מהעורך.</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>צרו טופס ריק ותנו לו כותרת "שאלון היכרות" ותיאור של שורה.</li><li>שנו את שם הקובץ לפי המבנה שבפטנט.</li><li>העבירו אותו לתיקייה חדשה ב-Drive בשם "טפסים – קורס".</li></ol></div>
+ <div class="simbox" data-sim="m1"></div>
+ <div class="quiz" data-q="m1"></div>
+</section>
+
+<!-- ============ M2 ============ -->
+<section class="mod" id="m2">
+ <div class="mhead"><h2>2. כל סוגי השאלות</h2><span class="meta">רמה: בסיס · כ-45 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>להכיר את 12 סוגי השאלות ולבחור את המתאים</li><li>להוסיף אפשרות "אחר", תיאור, תמונה ושאלת חובה</li><li>לעבוד מהר: שכפול, הצעות אוטומטיות וגרירה</li></ul></div>
+ <h3>תפריט סוגי השאלות</h3>
+ <div class="txt"><p>לוחצים על התיבה שמימין לכותרת השאלה (בטופס חדש כתוב בה "בחירה מרובה") ונפתח תפריט. יש בו 12 סוגים, מחולקים לקבוצות:</p></div>
+ <figure><img loading="lazy" src="img/05-question-types.jpg" alt="תפריט סוגי השאלות"><figcaption>תפריט סוגי השאלות. בתחתית, מתחת ל"תאריך", מופיע גם "שעה".</figcaption></figure>
+ <table class="stack"><thead><tr><th>סוג</th><th>מה המשיב עושה</th><th>מתי להשתמש</th></tr></thead><tbody>
+  <tr><td>תשובה קצרה</td><td>כותב שורה אחת</td><td>שם, מספר, מילה אחת. אפשר לבדוק אוטומטית בבוחן.</td></tr>
+  <tr><td>פסקה</td><td>כותב טקסט ארוך</td><td>הסבר, רפלקציה, שאלה פתוחה.</td></tr>
+  <tr><td>בחירה מרובה</td><td>בוחר תשובה אחת (עיגול)</td><td>שאלה אמריקאית, כן/לא. מאפשרת הסתעפות.</td></tr>
+  <tr><td>תיבות סימון</td><td>מסמן כמה תשובות (ריבוע)</td><td>"סמנו את כל הנכונות", תחביבים.</td></tr>
+  <tr><td>רשימה נפתחת</td><td>בוחר אחת מרשימה מקופלת</td><td>רשימות ארוכות: כיתה, עיר, שם מורה. מאפשרת הסתעפות.</td></tr>
+  <tr><td>העלאת קובץ</td><td>מעלה קובץ</td><td>הגשת עבודה, צילום מחברת. מחייב כניסה לחשבון Google.</td></tr>
+  <tr><td>סולם לינארי</td><td>בוחר מספר על סולם</td><td>"עד כמה...". מתחיל ב-0 או ב-1 ונגמר במספר עד 10, עם תוויות לקצוות.</td></tr>
+  <tr><td>דירוג</td><td>בוחר כוכבים, לבבות או אגודלים</td><td>משוב מהיר וחווייתי, 3 עד 10 דרגות.</td></tr>
+  <tr><td>רשת של בחירה מרובה</td><td>בוחר תשובה אחת בכל שורה</td><td>כמה פריטים על אותו סולם: "עד כמה נהנית מכל מקצוע".</td></tr>
+  <tr><td>רשת תיבות סימון</td><td>מסמן כמה תשובות בכל שורה</td><td>"באילו ימים אתם פנויים לכל חוג".</td></tr>
+  <tr><td>תאריך</td><td>בוחר תאריך</td><td>תאריך לידה, תאריך מועדף. אפשר להוסיף שנה ושעה.</td></tr>
+  <tr><td>שעה</td><td>בוחר שעה או משך זמן</td><td>שעת הגעה, כמה זמן למדתם.</td></tr>
+ </tbody></table>
+ <div class="tip"><b>פטנט: Forms מנחש את הסוג</b>כשכתבנו "אילו תחביבים יש לך? (אפשר לסמן כמה)" הסוג הוחלף לבד ל"תיבות סימון", וכשכתבנו "כתובת המייל של הורה" הוא הוחלף ל"תשובה קצרה". כדאי לכתוב קודם את השאלה ורק אחר כך לבדוק את הסוג.</div>
+
+ <h3>בחירה מרובה ואפשרות "אחר"</h3>
+ <div class="txt"><p>כותבים את האפשרות הראשונה ולוחצים <kbd>Enter</kbd>, ונפתחת שורה לאפשרות הבאה. "הוספת 'אחר'" מוסיפה שורה שבה המשיב כותב תשובה משלו. ה-X ליד כל אפשרות מוחק אותה, והנקודות (⋮⋮) מימין מאפשרות לגרור ולשנות את הסדר.</p></div>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/06-multiple-choice.jpg" alt="שאלת בחירה מרובה עם אפשרות אחר"><figcaption>ארבע אפשרויות ועוד "אחר:".</figcaption></figure>
+  <figure><img loading="lazy" src="img/11-option-suggestions.jpg" alt="הצעות אוטומטיות לאפשרויות"><figcaption>"הצעות:" Forms מציע אפשרויות (כן, לא, אולי) לפי נוסח השאלה. לחיצה מוסיפה אותן.</figcaption></figure>
+ </div>
+
+ <h3>סולם, רשת ותפריט ⋮</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/09-linear-scale.jpg" alt="הגדרת סולם לינארי"><figcaption>סולם לינארי מ-1 עד 5 עם התוויות "כמעט לא" ו"מאוד".</figcaption></figure>
+  <figure><img loading="lazy" src="img/10-grid.jpg" alt="הגדרת רשת של בחירה מרובה"><figcaption>ברשת יש שורות (המקצועות) ועמודות (הסולם). בתחתית אפשר לדרוש תשובה בכל שורה.</figcaption></figure>
+ </div>
+ <figure><img loading="lazy" src="img/24-preview-scale-grid.jpg" alt="הסולם והרשת בעיני המשיב"><figcaption>ככה הסולם והרשת נראים למשיב.</figcaption></figure>
+ <div class="txt"><p>לכל שאלה יש תפריט ⋮ בפינה התחתונה. מה שמופיע בו תלוי בסוג השאלה: <b>תיאור</b> (שורת הסבר מתחת לשאלה), <b>אימות של תשובה</b>, <b>מעבר לסעיף על סמך התשובה</b> ו<b>סידור האפשרויות באופן אקראי</b>.</p></div>
+ <figure><img loading="lazy" src="img/07-more-menu.jpg" alt="תפריט האפשרויות הנוספות של שאלה"><figcaption>תפריט ⋮ של שאלת בחירה מרובה.</figcaption></figure>
+
+ <h3>העלאת קובץ: מה חשוב לדעת</h3>
+ <figure><img loading="lazy" src="img/12-file-upload-warning.jpg" alt="אזהרה לפני הוספת שאלת העלאת קובץ"><figcaption>האזהרה שמופיעה כשבוחרים "העלאת קובץ".</figcaption></figure>
+ <div class="warn"><b>לשים לב</b>הקבצים נשמרים ב-Google Drive של בעלי הטופס ותופסים מקום באחסון שלכם. המשיבים חייבים להיכנס לחשבון Google, כך שתלמידים בלי חשבון לא יוכלו לענות. בשאלה עצמה אפשר להגביל סוגי קבצים, מספר קבצים וגודל מקסימלי. הסוג הזה לא זמין בטופס ששמור בתיקייה משותפת (Shared drive).</div>
+
+ <h3>עבודה מהירה</h3>
+ <ul class="txt">
+  <li><b>שכפול</b> (אייקון שני הדפים): מעתיק שאלה עם כל האפשרויות. הדרך המהירה ליצור 10 שאלות באותו מבנה.</li>
+  <li><b>חובה</b>: המתג בתחתית הכרטיס. ליד שאלת חובה מופיעה כוכבית אדומה (*).</li>
+  <li><b>תמונה בשאלה או באפשרות</b>: אייקון התמונה ליד הכותרת או ליד כל אפשרות. מתאים לשאלות כמו "איזו צורה היא משושה?".</li>
+  <li><b>גרירה</b>: מחזיקים את ⋮⋮ בראש הכרטיס וגוררים כדי לשנות את סדר השאלות.</li>
+ </ul>
+ <div class="do"><b>תרגול מעשי</b><ol><li>הוסיפו לשאלון ההיכרות שאלה מכל אחד מהסוגים: תשובה קצרה, בחירה מרובה עם "אחר", תיבות סימון, סולם לינארי, רשת ותאריך.</li><li>הפכו את שאלת השם לחובה.</li><li>בדקו בתצוגה המקדימה (אייקון העין) איך הכול נראה למשיב.</li></ol></div>
+ <div class="simbox" data-sim="m2"></div>
+ <div class="quiz" data-q="m2"></div>
+</section>
+
+<!-- ============ M3 ============ -->
+<section class="mod" id="m3">
+ <div class="mhead"><h2>3. עיצוב ומדיה</h2><span class="meta">רמה: בסיס · כ-25 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לשנות גופנים, צבע ורקע</li><li>להוסיף תמונת כותרת מהגלריה או משלכם</li><li>להוסיף תמונות וסרטונים לגוף הטופס ולבדוק בתצוגה מקדימה</li></ul></div>
+ <h3>חלונית העיצוב</h3>
+ <div class="txt"><p>לוחצים על אייקון הפלטה בסרגל העליון, ומשמאל נפתחת חלונית "עיצוב" עם ארבעה חלקים: סגנון טקסט, כותרת עליונה, צבע ורקע.</p></div>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/18-theme-fonts.jpg" alt="סגנון טקסט בחלונית העיצוב"><figcaption>סגנון טקסט: גופן וגודל לכותרת העליונה, לשאלות ולטקסט.</figcaption></figure>
+  <figure><img loading="lazy" src="img/19-theme-colors.jpg" alt="צבע ורקע"><figcaption>צבע (12 צבעים ו-+ לצבע משלכם) ורקע (גוונים שנגזרים מהצבע).</figcaption></figure>
+ </div>
+ <h3>תמונת כותרת</h3>
+ <div class="txt"><p>תחת "כותרת עליונה" לוחצים "בחר תמונה". אפשר לבחור מעיצובים מוכנים לפי נושא (עבודה ומוסד לימודים, יום הולדת, מזון...), מתמונות, מ-Google Drive, מ-Google Photos, מכתובת אתר, או להעלות מהמחשב.</p></div>
+ <figure><img loading="lazy" src="img/20-header-picker.jpg" alt="בחירת תמונת כותרת"><figcaption>חלון "בחירת כותרת" עם עיצובים מוכנים לפי נושא.</figcaption></figure>
+ <figure><img loading="lazy" src="img/21-theme-from-image.jpg" alt="צבעים שנגזרו מהתמונה"><figcaption>אחרי שבחרנו תמונה, Forms הציע צבעים שנלקחו ממנה (כתום-חום, ורוד, אפור, צהוב) והחליף את צבע הטופס.</figcaption></figure>
+ <div class="tip"><b>פטנט: גודל תמונה מומלץ</b>תמונת כותרת שלכם נחתכת לרצועה רחבה ונמוכה, ביחס של בערך 4:1. כדאי להכין אותה מראש ב-Canva בגודל 1600×400 פיקסלים, עם הטקסט באמצע כדי שלא ייחתך.</div>
+ <div class="warn"><b>עברית וגופנים</b>רוב הגופנים בתפריט מיועדים לאנגלית. בעברית הדפדפן מציג גופן חלופי, ולכן הטקסט עלול להיראות אחרת ממה שציפיתם. תמיד בודקים בתצוגה המקדימה, וגם בטלפון.</div>
+ <h3>תמונות, סרטונים וכותרות ביניים</h3>
+ <div class="txt"><p>מהסרגל הצדי אפשר להוסיף <b>תמונה</b> כפריט עצמאי (מהמחשב, ממצלמה, מכתובת, מ-Drive או מחיפוש), <b>סרטון</b> מ-YouTube (חיפוש או הדבקת קישור) ו<b>כותרת ותיאור</b>: כרטיס טקסט בלי שאלה, שמחלק את הטופס לחלקים. למשל, אפשר לשים סרטון של 3 דקות ומתחתיו שאלות הבנה עליו.</p></div>
+ <h3>תצוגה מקדימה</h3>
+ <figure><img loading="lazy" src="img/23-preview.jpg" alt="מצב תצוגה מקדימה"><figcaption>אייקון העין פותח את "מצב של תצוגה מקדימה". כל עוד הטופס לא פורסם, מופיעה הודעה שאי אפשר לשלוח בו תשובות.</figcaption></figure>
+ <div class="do"><b>תרגול מעשי</b><ol><li>בחרו לשאלון ההיכרות תמונת כותרת מהקטגוריה "עבודה ומוסד לימודים".</li><li>החליפו צבע ובדקו מה קרה לרקע.</li><li>הוסיפו סרטון YouTube קצר וכרטיס "כותרת ותיאור" לפני השאלות עליו.</li><li>פתחו תצוגה מקדימה גם בטלפון.</li></ol></div>
+ <div class="simbox" data-sim="m3"></div>
+ <div class="quiz" data-q="m3"></div>
+</section>
+
+<!-- ============ M4 ============ -->
+<section class="mod" id="m4">
+ <div class="mhead"><h2>4. סעיפים והסתעפות</h2><span class="meta">רמה: בינוני · כ-35 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לחלק טופס ארוך לסעיפים (עמודים)</li><li>לשלוח משיבים לסעיף שונה לפי התשובה שבחרו</li><li>לתכנן טופס מסתעף בלי ליצור לולאות</li></ul></div>
+ <h3>מה זה סעיף</h3>
+ <div class="txt"><p>סעיף הוא "עמוד" בטופס. המשיב רואה סעיף אחד בכל פעם ועובר לבא בכפתור "הבא". מוסיפים סעיף מהאייקון התחתון בסרגל הצדי (שני מלבנים). הוא נכנס אחרי השאלה הפעילה, ולכל סעיף יש כותרת ותיאור משלו.</p></div>
+ <div class="tip"><b>פטנט: למה בכלל לחלק</b>טופס ארוך בעמוד אחד מרתיע. בחלוקה לסעיפים, עם "הצגת סרגל ההתקדמות" (פרק 7), המשיב רואה כמה נשאר לו והוא נוטה להשלים את הטופס.</div>
+ <h3>הסתעפות: מעבר לסעיף על סמך התשובה</h3>
+ <div class="txt"><p>בשאלת <b>בחירה מרובה</b> או <b>רשימה נפתחת</b> פותחים את תפריט ⋮ ובוחרים "מעבר לסעיף על סמך התשובה". ליד כל אפשרות מופיעה רשימה: המשך לסעיף הבא, מעבר לסעיף מסוים, או <b>שלח את הטופס</b>.</p></div>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/13-branching-menu.jpg" alt="רשימת היעדים להסתעפות"><figcaption>היעדים האפשריים לכל תשובה.</figcaption></figure>
+  <figure><img loading="lazy" src="img/14-branching-set.jpg" alt="הסתעפות מוגדרת"><figcaption>"כן" ← סעיף 2 (פרטי החוג). "לא" ← שלח את הטופס.</figcaption></figure>
+ </div>
+ <figure><img loading="lazy" src="img/25-preview-section2.jpg" alt="המשיב שענה כן מגיע לסעיף פרטי החוג"><figcaption>בדיקה בתצוגה מקדימה: אחרי "כן" ו"הבא" הגענו ישר לסעיף "פרטי החוג".</figcaption></figure>
+ <div class="txt"><p>בתחתית כל סעיף יש גם "אחרי סעיף X": הניתוב שקובע לאן ממשיכים מהסעיף כשאין בו הסתעפות לפי תשובה. כך מחברים כמה מסלולים חזרה לסעיף משותף, למשל "תודה ופרטים אחרונים".</p></div>
+ <h3>רעיונות לשימוש בכיתה</h3>
+ <table class="stack"><thead><tr><th>רעיון</th><th>איך בונים</th></tr></thead><tbody>
+  <tr><td>תרגול מותאם רמה</td><td>שאלת אבחון בסעיף 1. תשובה נכונה מובילה לסעיף "אתגר", תשובה שגויה לסעיף "חיזוק" עם סרטון הסבר.</td></tr>
+  <tr><td>"בחרו את ההרפתקה"</td><td>סיפור שבכל סעיף בו יש החלטה, וכל החלטה מובילה לסעיף אחר. מתאים לספרות, היסטוריה ואזרחות.</td></tr>
+  <tr><td>טופס הרשמה חכם</td><td>"האם תצטרפו לטיול?" כן ← פרטי בריאות ואישור הורים. לא ← שליחה מיד.</td></tr>
+  <tr><td>בדיקה עצמית</td><td>שאלה אמריקאית שבה כל מסיח מוביל לסעיף שמסביר את הטעות הספציפית.</td></tr>
+ </tbody></table>
+ <div class="warn"><b>לשים לב</b>הסתעפות עובדת רק בבחירה מרובה וברשימה נפתחת, לא בתיבות סימון. אם יש בסעיף כמה שאלות עם הסתעפות, הקובעת היא האחרונה שהמשיב ענה עליה. ומסלול שמחזיר לסעיף קודם עלול ליצור לולאה שאין ממנה יציאה, אז בודקים כל מסלול בתצוגה מקדימה.</div>
+ <div class="tip"><b>פטנט: מתכננים על דף</b>לפני הבנייה מציירים את הסעיפים כריבועים ואת ההסתעפויות כחיצים. אחר כך נותנים לכל סעיף כותרת ברורה, כי זה השם שיופיע ברשימת היעדים.</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>הוסיפו לשאלון שאלה "האם תרצו להצטרף לחוג?" עם כן ולא.</li><li>הוסיפו סעיף "פרטי החוג" עם שאלה אחת.</li><li>הגדירו: כן ← פרטי החוג, לא ← שליחת הטופס.</li><li>בדקו את שני המסלולים בתצוגה המקדימה.</li></ol></div>
+ <div class="simbox" data-sim="m4"></div>
+ <div class="quiz" data-q="m4"></div>
+</section>
+
+<!-- ============ M5 ============ -->
+<section class="mod" id="m5">
+ <div class="mhead"><h2>5. אימות תשובות</h2><span class="meta">רמה: בינוני · כ-30 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לדרוש תשובה בפורמט מסוים: מספר, מייל, אורך, תבנית</li><li>להגביל כמה תיבות סימון אפשר לבחור</li><li>לכתוב הודעת שגיאה שעוזרת למשיב</li></ul></div>
+ <h3>איפה מפעילים</h3>
+ <div class="txt"><p>בשאלת תשובה קצרה, פסקה או תיבות סימון: תפריט ⋮ ← <b>אימות של תשובה</b>. מתחת לשאלה מופיעה שורה עם סוג האימות, הכלל, הערך ו"התאמה אישית של טקסט שגיאה".</p></div>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/15-validation-types.jpg" alt="סוגי אימות בתשובה קצרה"><figcaption>בתשובה קצרה יש ארבעה סוגי אימות: מספר, טקסט, אורך, ביטוי רגולרי.</figcaption></figure>
+  <figure><img loading="lazy" src="img/16-number-rules.jpg" alt="כללי אימות למספר"><figcaption>כללים למספר: גדול מ-, קטן מ-, שווה ל-, בין, הוא מספר, מספר שלם ועוד.</figcaption></figure>
+ </div>
+ <table class="stack"><thead><tr><th>סוג</th><th>כללים</th><th>דוגמה מהכיתה</th></tr></thead><tbody>
+  <tr><td>מספר</td><td>גדול/קטן מ-, שווה ל-, בין, לא בין, הוא מספר, מספר שלם</td><td>"כמה שעות קראתם השבוע?" ← בין 0 ל-40</td></tr>
+  <tr><td>טקסט</td><td>מכיל, אינו מכיל, אימייל, כתובת אתר</td><td>מייל של הורה ← אימייל</td></tr>
+  <tr><td>אורך</td><td>מספר תווים מקסימלי או מינימלי</td><td>רפלקציה ← לפחות 150 תווים</td></tr>
+  <tr><td>ביטוי רגולרי</td><td>מכיל, אינו מכיל, תואם, אינו תואם</td><td>טלפון נייד ישראלי, תעודת זהות</td></tr>
+  <tr><td>תיבות סימון</td><td>מינימום לבחירה, מקסימום לבחירה, בחירה מדויקת</td><td>"בחרו בדיוק 3 נושאים לעבודה"</td></tr>
+ </tbody></table>
+ <figure><img loading="lazy" src="img/17-email-validation.jpg" alt="אימות כתובת אימייל"><figcaption>טקסט ← אימייל, עם הודעת שגיאה "נא להזין כתובת מייל תקינה".</figcaption></figure>
+ <figure><img loading="lazy" src="img/08-checkbox-validation.jpg" alt="אימות בתיבות סימון"><figcaption>בתיבות סימון האימות הוא כמה אפשרויות מותר לסמן.</figcaption></figure>
+ <h3>ביטויים רגולריים שימושיים</h3>
+ <div class="txt"><p>ביטוי רגולרי מתאר תבנית של טקסט. בוחרים "ביטוי רגולרי" ← "תואם" ומדביקים:</p></div>
+ <table class="stack"><thead><tr><th>מה בודקים</th><th>ביטוי</th></tr></thead><tbody>
+  <tr><td>טלפון נייד, 10 ספרות שמתחילות ב-05</td><td><code>^05\d{8}$</code></td></tr>
+  <tr><td>תעודת זהות, 9 ספרות בדיוק</td><td><code>^\d{9}$</code></td></tr>
+  <tr><td>מיקוד, 7 ספרות</td><td><code>^\d{7}$</code></td></tr>
+  <tr><td>רק אותיות עבריות ורווחים</td><td><code>^[א-ת\s]+$</code></td></tr>
+  <tr><td>מייל של בית הספר בלבד (החליפו את school.org.il בדומיין שלכם)</td><td><code>@school\.org\.il$</code> (עם "מכיל")</td></tr>
+ </tbody></table>
+ <div class="tip"><b>פטנט: הודעת שגיאה שמסבירה</b>במקום "קלט לא חוקי" כותבים בדיוק מה לתקן, למשל "יש להקליד 10 ספרות בלי מקף, לדוגמה 0501234567".</div>
+ <div class="warn"><b>תמיד בודקים</b>בטופס הדוגמה הגדרנו "מקסימום 3" לתחביבים, ובתצוגה המקדימה הצלחנו לסמן ארבעה: המספר לא נקלט כראוי. אחרי כל אימות מנסים בתצוגה המקדימה תשובה שאמורה להיפסל.</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>הוסיפו שאלת "טלפון של הורה" עם אימות לטלפון נייד והודעת שגיאה ברורה.</li><li>הגבילו את שאלת התחביבים ל"מקסימום 3".</li><li>בדקו בתצוגה המקדימה שתשובה שגויה נחסמת.</li></ol></div>
+ <div class="simbox" data-sim="m5"></div>
+ <div class="quiz" data-q="m5"></div>
+</section>
+
+<!-- ============ M6 ============ -->
+<section class="mod" id="m6">
+ <div class="mhead"><h2>6. בחנים, ניקוד ומשוב</h2><span class="meta">רמה: בינוני-מתקדם · כ-50 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>להפוך טופס לבוחן ולבנות מפתח תשובות</li><li>לתת ניקוד ומשוב לתשובה נכונה ולשגויה</li><li>להחליט מתי ואיך התלמידים רואים ציון</li><li>לבדוק ידנית שאלות פתוחות</li></ul></div>
+ <h3>מפעילים מצב בוחן</h3>
+ <div class="txt"><p>לשונית <b>הגדרות</b> ← מתג <b>הגדרה כבוחן</b>. מעכשיו מופיע למעלה "ציון סופי", ולכל שאלה יש "מפתח תשובות".</p></div>
+ <figure><img loading="lazy" src="img/46-quiz-settings.jpg" alt="הגדרות בוחן"><figcaption>הגדרה כבוחן, פרסום ציונים והגדרות משיבים.</figcaption></figure>
+ <table class="stack"><thead><tr><th>הגדרה</th><th>מה היא עושה</th></tr></thead><tbody>
+  <tr><td>פרסום ציונים: מיד אחרי כל הגשה</td><td>התלמיד רואה ציון מיד. מתאים לתרגול ולבדיקה עצמית.</td></tr>
+  <tr><td>פרסום ציונים: מאוחר יותר, אחרי בדיקה ידנית</td><td>הציון יוצא רק כשאתם משחררים אותו. מתאים כשיש שאלות פתוחות. מפעיל איסוף כתובות אימייל.</td></tr>
+  <tr><td>תשובות שגויות או שאלות ללא תשובות</td><td>התלמיד רואה באילו שאלות טעה.</td></tr>
+  <tr><td>תשובות נכונות</td><td>התלמיד רואה את התשובה הנכונה. בבוחן שחוזר על עצמו בכמה כיתות כדאי לכבות.</td></tr>
+  <tr><td>ערכי הניקוד</td><td>התלמיד רואה כמה נקודות כל שאלה שווה.</td></tr>
+  <tr><td>ברירת מחדל של ניקוד לשאלה</td><td>כמה נקודות מקבלת כל שאלה חדשה.</td></tr>
+ </tbody></table>
+ <figure><img loading="lazy" src="img/47-quiz-settings2.jpg" alt="הגדרות משיבים בבוחן"><figcaption>שלושת מתגי "הגדרות משיבים" וברירת המחדל לניקוד.</figcaption></figure>
+
+ <h3>מפתח תשובות</h3>
+ <div class="txt"><p>לוחצים על שאלה ואז על <b>מפתח תשובות</b> בפינה. בוחרים את התשובה הנכונה, קובעים כמה נקודות היא שווה ולוחצים "סיום".</p></div>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/43-quiz-question.jpg" alt="שאלת בוחן עם מפתח תשובות"><figcaption>שאלה בבוחן: ✓ ירוק ליד התשובה הנכונה, ו"מפתח תשובות (20 נקודות)".</figcaption></figure>
+  <figure><img loading="lazy" src="img/44-answer-key.jpg" alt="עריכת מפתח התשובות"><figcaption>במפתח: בחירת התשובה הנכונה, ניקוד (20) ו"הוספת משוב לתשובה".</figcaption></figure>
+ </div>
+ <ul class="txt">
+  <li><b>בחירה מרובה ורשימה נפתחת:</b> תשובה נכונה אחת.</li>
+  <li><b>תיבות סימון:</b> מסמנים את כל הנכונות. הנקודות ניתנות רק אם התלמיד סימן בדיוק את כולן.</li>
+  <li><b>תשובה קצרה:</b> מקלידים כל התשובות שיתקבלו (למשל "1948", "תש"ח"). אפשר לסמן שכל תשובה אחרת שגויה.</li>
+  <li><b>פסקה והעלאת קובץ:</b> אין בדיקה אוטומטית. בודקים ידנית (פרק 9).</li>
+ </ul>
+ <h3>משוב</h3>
+ <figure><img loading="lazy" src="img/45-quiz-feedback.jpg" alt="הוספת משוב לתשובות שגויות"><figcaption>משוב נפרד לתשובות שגויות ולתשובות נכונות. אפשר לצרף קישור או סרטון YouTube.</figcaption></figure>
+ <div class="tip"><b>פטנט: משוב שמלמד</b>משוב טוב לתשובה שגויה מסביר את הטעות ומפנה לחומר: "כמעט! בעיבוי האדים מתקררים והופכים לטיפות. כדאי לחזור לעמוד 12 בספר". אפשר גם לצרף סרטון של דקה שמסביר את המושג.</div>
+ <h3>מה התלמיד רואה</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/57-score-view.jpg" alt="ציון ומשוב לתלמיד"><figcaption>הציון (80/100), התשובה השגויה, התשובה הנכונה והמשוב שכתבנו.</figcaption></figure>
+  <figure><img loading="lazy" src="img/58-score-correct.jpg" alt="תשובה נכונה"><figcaption>שאלה שנענתה נכון: 20/20 ✓.</figcaption></figure>
+ </div>
+ <h3>בוחן עם Gemini, ולמה חייבים לבדוק אותו</h3>
+ <div class="txt"><p>את בוחן הדוגמה יצרנו עם Gemini (פרק 10). הוא הכין 5 שאלות, תשובות נכונות וניקוד תוך שניות. אבל בשאלה הראשונה הופיעו גם "עיבוי" וגם "התעבות" כתשובות אפשריות, ושתיהן אותו תהליך. בגרף התשובות (פרק 9) זו בדיוק השאלה שבה רוב המשיבים "טעו". בנוסף, הופיעה אפשרות "התנסות" במקום "חלחול".</p></div>
+ <div class="warn"><b>כלל ברזל</b>בוחן ש-Gemini יצר הוא טיוטה. לפני שמפרסמים קוראים כל שאלה וכל מסיח, בודקים שיש בדיוק תשובה נכונה אחת ומתקנים שגיאות כתיב ומונחים.</div>
+ <div class="tip"><b>פטנט: מצב נעילה</b>בבתי ספר שעובדים עם Chromebook מנוהל בחשבון Google Workspace for Education, יש בהגדרות הבוחן גם "מצב נעילה": בזמן הבוחן התלמידים לא יכולים לפתוח טאבים או אפליקציות אחרים. בחשבון Gmail פרטי ההגדרה הזו לא מופיעה.</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>צרו בוחן של 5 שאלות בנושא שאתם מלמדים: 3 אמריקאיות, תשובה קצרה אחת עם שתי תשובות נכונות ופסקה אחת.</li><li>תנו ניקוד שמסתכם ב-100.</li><li>כתבו משוב לתשובות שגויות בשתי שאלות לפחות.</li><li>ענו בעצמכם (אחרי שתפרסמו, פרק 8) ובדקו מה רואים.</li></ol></div>
+ <div class="simbox" data-sim="m6"></div>
+ <div class="quiz" data-q="m6"></div>
+</section>
+
+<!-- ============ M7 ============ -->
+<section class="mod" id="m7">
+ <div class="mhead"><h2>7. הגדרות הטופס</h2><span class="meta">רמה: בינוני · כ-25 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לבחור איך לאסוף כתובות אימייל</li><li>להגביל לתשובה אחת ולאפשר עריכה אחרי שליחה</li><li>להגדיר הודעת אישור, סרגל התקדמות וערבוב שאלות</li><li>לקבוע ברירות מחדל לכל הטפסים</li></ul></div>
+ <figure><img loading="lazy" src="img/26-settings.jpg" alt="לשונית ההגדרות"><figcaption>לשונית ההגדרות: הגדרה כבוחן, תשובות, מצגת, ובהמשך ברירות מחדל.</figcaption></figure>
+ <h3>תשובות</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/27-settings-responses.jpg" alt="הגדרות תשובות"><figcaption>איסוף כתובות אימייל, שליחת עותק ועריכת תשובות.</figcaption></figure>
+  <figure><img loading="lazy" src="img/28-email-collection.jpg" alt="אפשרויות איסוף אימייל"><figcaption>שלוש אפשרויות לאיסוף אימייל.</figcaption></figure>
+ </div>
+ <table class="stack"><thead><tr><th>הגדרה</th><th>מה חשוב לדעת</th></tr></thead><tbody>
+  <tr><td>איסוף כתובות אימייל: לא לאסוף</td><td>התשובות אנונימיות, אלא אם תשאלו שם.</td></tr>
+  <tr><td>איסוף כתובות אימייל: מאומתות</td><td>המשיב נכנס לחשבון Google והכתובת נאספת אוטומטית. אי אפשר לזייף.</td></tr>
+  <tr><td>איסוף כתובות אימייל: קלט של משיבים</td><td>המשיב מקליד כתובת בעצמו. לא נדרשת כניסה, אבל אין אימות.</td></tr>
+  <tr><td>שליחת עותק של התשובות</td><td>זמין רק כשאוספים אימייל. אפשר לשלוח תמיד או רק כשהמשיב מבקש.</td></tr>
+  <tr><td>אפשר לערוך תשובות</td><td>המשיב יכול לחזור ולשנות אחרי השליחה. מתאים לטופס הרשמה, פחות לבוחן.</td></tr>
+  <tr><td>הגבלה לתשובה אחת לכל משיב</td><td>מחייב כניסה לחשבון Google. מונע שליחה כפולה בהצבעה או בבוחן.</td></tr>
+ </tbody></table>
+ <figure><img loading="lazy" src="img/29-settings-limit.jpg" alt="הגבלה לתשובה אחת"><figcaption>"לדרוש כניסה למערכת": הגבלה לתשובה אחת לכל משיב.</figcaption></figure>
+ <div class="warn"><b>לשים לב</b>הגבלה לתשובה אחת, אימייל מאומת והעלאת קובץ מחייבים את המשיבים להיכנס לחשבון Google. אם תלמידים אמורים לענות בלי חשבון, משאירים את האפשרויות האלה כבויות.</div>
+ <h3>מצגת</h3>
+ <figure><img loading="lazy" src="img/30-settings-presentation.jpg" alt="הגדרות מצגת"><figcaption>הגדרות "מצגת": סרגל התקדמות, ערבוב שאלות והודעת אישור.</figcaption></figure>
+ <ul class="txt">
+  <li><b>הצגת סרגל ההתקדמות:</b> בטופס עם כמה סעיפים.</li>
+  <li><b>ערבוב סדר השאלות:</b> כל תלמיד מקבל סדר אחר, מה שמקשה להעתיק. השאלות מתערבבות רק בתוך הסעיף.</li>
+  <li><b>הודעת אישור:</b> מה שהמשיב רואה אחרי השליחה. ברירת המחדל היא "התשובה שלך נרשמה", ואפשר לכתוב משהו אישי עם קישור לשלב הבא.</li>
+  <li><b>הצגת קישור לשליחת תגובה נוספת:</b> מאפשר למלא שוב. בבוחן מכבים.</li>
+  <li><b>הצגת סיכום התוצאות:</b> המשיבים רואים גרפים של כל התשובות. מתאים לסקר כיתתי, לא כשיש שאלות אישיות.</li>
+  <li><b>השבתת השמירה האוטומטית:</b> כברירת מחדל טיוטת התשובה של משיב מחובר נשמרת 30 יום. במחשב משותף בכיתה כדאי להשבית.</li>
+ </ul>
+ <h3>ברירות מחדל</h3>
+ <figure><img loading="lazy" src="img/31-defaults.jpg" alt="ברירות מחדל"><figcaption>הגדרות שחלות על הטופס הזה ועל כל טופס חדש: איסוף אימייל וחובה לכל שאלה.</figcaption></figure>
+ <div class="tip"><b>פטנט: חובה כברירת מחדל</b>אם רוב השאלות שלכם הן חובה, הפעילו "חובה להוסיף שאלות כברירת מחדל". כל שאלה חדשה תהיה חובה, ונשאר לכבות את המתג רק בשאלות הרשות.</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>בבוחן מפרק 6: הגבילו לתשובה אחת, הפעילו ערבוב שאלות וכבו "קישור לשליחת תגובה נוספת".</li><li>כתבו הודעת אישור אישית.</li><li>בשאלון ההיכרות: הפעילו סרגל התקדמות.</li></ol></div>
+ <div class="simbox" data-sim="m7"></div>
+ <div class="quiz" data-q="m7"></div>
+</section>
+
+<!-- ============ M8 ============ -->
+<section class="mod" id="m8">
+ <div class="mhead"><h2>8. פרסום ושיתוף</h2><span class="meta">רמה: בסיס-בינוני · כ-25 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לפרסם טופס ולקבוע מי יכול לענות</li><li>לשלוח קישור, קישור מקוצר או קוד הטמעה</li><li>להוסיף שותפים לעריכה ולבטל פרסום</li></ul></div>
+ <h3>טיוטה מול טופס מפורסם</h3>
+ <div class="txt"><p>טופס חדש הוא טיוטה, ואי אפשר לענות עליו עד שלוחצים <b>פרסום</b> (הכפתור הסגול למעלה). אחרי הפרסום הכפתור הופך ל"פורסם", ושינויים שתעשו נשמרים ומופיעים למשיבים שיפתחו את הטופס.</p></div>
+ <figure><img loading="lazy" src="img/50-publish.jpg" alt="חלון פרסום הטופס"><figcaption>חלון "פרסום הטופס": מי יכול להשיב, אפשרות להודיע למשיבים, ו"פרסום".</figcaption></figure>
+ <h3>מי יכול לענות ומי יכול לערוך</h3>
+ <figure><img loading="lazy" src="img/51-share-dialog.jpg" alt="חלון השיתוף"><figcaption>"ניהול" פותח את חלון השיתוף. יש שתי גישות נפרדות: תצוגת עריכה (שותפים) ותצוגת משיב/ה. (פרטי הבעלים טושטשו.)</figcaption></figure>
+ <table class="stack"><thead><tr><th>גישה</th><th>אפשרויות</th></tr></thead><tbody>
+  <tr><td>תצוגת משיב/ה</td><td><b>גישה מוגבלת:</b> רק מי שהוספתם בשם (אנשים או קבוצות). <b>כל מי שקיבל את הקישור:</b> כל אחד, גם בלי חשבון (אלא אם הגדרתם משהו שמחייב כניסה).</td></tr>
+  <tr><td>תצוגת עריכה</td><td>מוסיפים שותפים בשדה "הוספת אנשים". הם יכולים לערוך שאלות ולראות את כל התשובות.</td></tr>
+ </tbody></table>
+ <div class="warn"><b>לא מבלבלים</b>מי שמוסיפים כעורך רואה את כל התשובות, כולל פרטים אישיים. לתלמידים שולחים את <b>קישור המשיב</b>, ולעולם לא את הקישור של העורך (שמסתיים ב-edit).</div>
+ <h3>איך שולחים</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/52-short-link.jpg" alt="קישור מקוצר"><figcaption>אייקון הקישור ← "כתובת URL מקוצרת" יוצר קישור forms.gle קצר.</figcaption></figure>
+  <figure><img loading="lazy" src="img/54-embed.jpg" alt="קוד הטמעה"><figcaption>⋮ ← "הטמעת HTML": קוד iframe לאתר בית הספר או ל-Google Sites, עם רוחב וגובה.</figcaption></figure>
+ </div>
+ <ul class="txt">
+  <li><b>קישור מקוצר:</b> לוואטסאפ, ללוח או לשקופית.</li>
+  <li><b>QR:</b> מדביקים את הקישור בדפדפן Chrome ← שיתוף ← יצירת קוד QR, ומקרינים בכיתה. תלמידים סורקים בטלפון.</li>
+  <li><b>הטמעה:</b> הטופס מופיע בתוך אתר בית הספר.</li>
+  <li><b>Google Classroom:</b> מצרפים את הטופס למטלה או ל"מטלת בוחן". בבוחן, Classroom יכול לייבא את הציונים.</li>
+ </ul>
+ <h3>ביטול פרסום</h3>
+ <figure><img loading="lazy" src="img/53-more-menu.jpg" alt="תפריט האפשרויות הנוספות"><figcaption>תפריט ⋮: יצירת עותק, העברה לאשפה, טופס מלא מראש, הטמעת HTML, הדפסה, Apps Script, תוספים, <b>ביטול הפרסום של הטופס</b> ומקשי קיצור.</figcaption></figure>
+ <div class="tip"><b>פטנט: עצירה בלי למחוק</b>כדי להפסיק לקבל תשובות לא צריך למחוק את הטופס. אפשר לכבות "מקבל תשובות" בלשונית התשובות (פרק 9), או לבטל את הפרסום מתפריט ⋮. התשובות שכבר התקבלו נשמרות.</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>פרסמו את הבוחן מפרק 6 עם "כל מי שקיבל את הקישור".</li><li>צרו קישור מקוצר וקוד QR.</li><li>הוסיפו עמית או עמיתה כעורכים.</li><li>ענו על הבוחן מהטלפון שלכם.</li></ol></div>
+ <div class="simbox" data-sim="m8"></div>
+ <div class="quiz" data-q="m8"></div>
+</section>
+
+<!-- ============ M9 ============ -->
+<section class="mod" id="m9">
+ <div class="mhead"><h2>9. תשובות וניתוח</h2><span class="meta">רמה: בינוני · כ-40 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לקרוא את שלוש התצוגות: סיכום, שאלה, יחידה</li><li>לזהות את השאלות שבהן הכיתה התקשתה</li><li>לבדוק ידנית ולשנות ניקוד</li><li>לחבר ל-Google Sheets, להוריד CSV ולקבל התראות</li></ul></div>
+ <h3>סיכום</h3>
+ <figure><img loading="lazy" src="img/60-responses-summary.jpg" alt="סיכום תשובות של בוחן"><figcaption>בבוחן: מספר התשובות, ממוצע, חציון, טווח ציונים ו"התפלגות של סך הניקוד".</figcaption></figure>
+ <figure><img loading="lazy" src="img/61-responses-missed.jpg" alt="שאלות עם אחוז גבוה של תשובות שגויות"><figcaption>"שאלות עם אחוז גבוה של תשובות שגויות": רק 1 מתוך 3 ענו נכון על שאלת העיבוי, ובגרף רואים איך התשובות התפזרו.</figcaption></figure>
+ <div class="tip"><b>פטנט: הוראה מבוססת נתונים</b>הרשימה "שאלות עם אחוז גבוה של תשובות שגויות" אומרת לכם מה ללמד מחדש מחר. כשרוב הכיתה בחרה באותו מסיח שגוי, זו בדרך כלל תפיסה שגויה משותפת, או שאלה בעייתית כמו בדוגמה שלנו.</div>
+ <h3>שאלה ויחידה</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/64-question-grading.jpg" alt="תצוגת שאלה"><figcaption><b>שאלה:</b> כל התשובות לשאלה אחת. אפשר לסמן ✓ או ✗ ולשנות ניקוד לכל התשובות הזהות בבת אחת.</figcaption></figure>
+  <figure><img loading="lazy" src="img/65-individual.jpg" alt="תצוגת יחידה"><figcaption><b>יחידה:</b> משיב אחד בכל פעם, עם הציון שלו, הדפסה ומחיקה של התשובה.</figcaption></figure>
+ </div>
+ <div class="txt"><p>בדיקה ידנית של שאלות פתוחות: בתצוגת "שאלה" עוברים על התשובות, נותנים נקודות ומוסיפים משוב. אם בחרתם "פרסום ציונים מאוחר יותר", מופיע בתצוגת "יחידה" כפתור <b>פרסום ציון</b> כשמסיימים.</p></div>
+ <h3>Sheets, CSV והתראות</h3>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/62-responses-menu.jpg" alt="תפריט התשובות"><figcaption>תפריט ⋮ בלשונית התשובות.</figcaption></figure>
+  <figure><img loading="lazy" src="img/63-link-sheets.jpg" alt="קישור ל-Sheets"><figcaption>"קישור אל Sheets": גיליון חדש או גיליון קיים.</figcaption></figure>
+ </div>
+ <table class="stack"><thead><tr><th>פעולה</th><th>למה זה טוב</th></tr></thead><tbody>
+  <tr><td>קישור אל Sheets</td><td>כל תשובה נכנסת כשורה בגיליון בזמן אמת, עם חותמת זמן. שם ממיינים, מסננים ומחשבים ממוצעים.</td></tr>
+  <tr><td>קבלת הודעות באימייל לגבי תשובות חדשות</td><td>מייל על כל תשובה. שימושי בטופס הרשמה.</td></tr>
+  <tr><td>הורדת תגובות (.csv)</td><td>קובץ לגיבוי או ל-Excel.</td></tr>
+  <tr><td>הדפסת כל התשובות</td><td>לתיק התלמיד או לישיבה.</td></tr>
+  <tr><td>מחיקת כל התגובות</td><td>לפני שימוש חוזר בטופס בשנה הבאה. אי אפשר לשחזר, אז מורידים CSV קודם.</td></tr>
+ </tbody></table>
+ <div class="warn"><b>לשים לב</b>אם תמחקו או תשנו שאלה אחרי שהתקבלו תשובות, הגרפים בלשונית התשובות ישתנו, אבל בגיליון המקושר העמודה הישנה נשארת. כדאי לסיים לערוך לפני שמפרסמים.</div>
+ <div class="tip"><b>פטנט: סגירה אוטומטית ידנית</b>מתג "מקבל תשובות" בראש הלשונית סוגר את הטופס. אפשר לכתוב הודעה שתופיע למי שינסה למלא, למשל "ההרשמה נסגרה, לפרטים פנו למזכירות".</div>
+ <div class="do"><b>תרגול מעשי</b><ol><li>שלחו את הבוחן לשלושה עמיתים או חברים.</li><li>זהו בסיכום את השאלה הקשה ביותר.</li><li>חברו את הבוחן לגיליון Sheets חדש ומיינו לפי ציון.</li><li>תנו ניקוד ידני לשאלת הפסקה.</li></ol></div>
+ <div class="simbox" data-sim="m9"></div>
+ <div class="quiz" data-q="m9"></div>
+</section>
+
+<!-- ============ M10 ============ -->
+<section class="mod" id="m10">
+ <div class="mhead"><h2>10. מתקדמים ופטנטים</h2><span class="meta">רמה: מתקדם · כ-60 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>לבנות טופס עם Gemini ולבקר את התוצר</li><li>ליצור קישור מלא מראש</li><li>לייבא שאלות ולעבוד עם עותקים</li><li>לעבוד עם קיצורי מקלדת, תוספים ו-Apps Script</li></ul></div>
+ <h3>Gemini: טופס מתיאור במילים</h3>
+ <div class="txt"><p>בחלון "שנתחיל ליצור?" או בכפתור Gemini בסרגל הצדי כותבים מה רוצים. כדאי לפרט נושא, קהל, מספר שאלות וסוג. אפשר גם להקליד <kbd>@</kbd> ולבחור קובץ מה-Drive (מערך שיעור, דף עבודה), ו-Gemini יבנה את השאלות לפיו.</p></div>
+ <div class="duo">
+  <figure><img loading="lazy" src="img/40-gemini-prompt.jpg" alt="כתיבת בקשה ל-Gemini"><figcaption>"בוחן קצר על מחזור המים לכיתה ה', 5 שאלות בחירה מרובה עם תשובות נכונות וניקוד".</figcaption></figure>
+  <figure><img loading="lazy" src="img/41-gemini-result.jpg" alt="טיוטה ש-Gemini יצר"><figcaption>הטיוטה: מסומנת "בוחן", עם 20 נקודות לשאלה. "ניסיון חוזר" מייצר גרסה אחרת, ו"יצירת בוחן" מכניס אותה לטופס.</figcaption></figure>
+ </div>
+ <figure><img loading="lazy" src="img/42-quiz-editor.jpg" alt="הבוחן בעורך"><figcaption>אחרי "יצירת בוחן": כותרת, תיאור, שאלות, ו"ציון סופי: 100" למעלה.</figcaption></figure>
+ <div class="tip"><b>פטנט: בקשה טובה ל-Gemini</b>"בוחן של 8 שאלות לכיתה ח' על מערכת העיכול. 6 שאלות בחירה מרובה עם 4 מסיחים, 2 שאלות תשובה קצרה. רמה בינונית. לכל תשובה שגויה משוב קצר שמסביר את הטעות." אחר כך בודקים כל שאלה, כמו שראינו בפרק 6.</div>
+ <div class="txt"><p>בחשבונות עם Gemini אפשר לקבל גם הצעות לשאלות נוספות (הכפתור "קבלת הצעות לשאלות" מתחת לשאלה האחרונה) וסיכום במילים של תשובות פתוחות בלשונית התשובות. הזמינות תלויה בסוג החשבון.</p></div>
+
+ <h3>קישור מלא מראש</h3>
+ <div class="txt"><p>⋮ ← <b>טופס מלא מראש</b>. נפתח עותק של הטופס, ממלאים בו את מה שרוצים שיופיע מראש ולוחצים "קבלת קישור". הקישור מכיל את התשובות בכתובת עצמה.</p></div>
+ <div class="tip"><b>פטנט: טופס אחד לכל הכיתות</b>בונים טופס אחד עם שאלת "כיתה" ויוצרים קישור מלא מראש לכל כיתה: י'1, י'2, י'3. כל כיתה מקבלת קישור משלה, התשובות נכנסות לאותו גיליון וממיינים לפי כיתה. משתמשים בזה גם לשם הגננת, למספר הקבוצה או לתאריך הפעילות.</div>
+ <h3>ייבוא שאלות ועותקים</h3>
+ <figure><img loading="lazy" src="img/66-import-questions.jpg" alt="חלון ייבוא שאלות"><figcaption>הסרגל הצדי ← ייבוא שאלות: בוחרים טופס קיים ומסמנים אילו שאלות להעתיק. (טפסים פרטיים בחשבון טושטשו.)</figcaption></figure>
+ <ul class="txt">
+  <li><b>יצירת עותק</b> (⋮): משכפל טופס שלם, עם העיצוב ובלי התשובות. מתאים לבוחן מקביל (מועד ב') או לשנה הבאה.</li>
+  <li><b>מאגר שאלות:</b> שומרים טופס אחד בשם "מאגר – פיזיקה י'" עם כל השאלות שכתבתם, ומייבאים ממנו לכל בוחן חדש.</li>
+  <li><b>תבנית לצוות:</b> שולחים לעמיתים קישור שמסתיים ב-<code>/copy</code> במקום <code>/edit</code>, וכל מי שלוחץ מקבל עותק משלו.</li>
+ </ul>
+ <h3>קיצורי מקלדת</h3>
+ <figure><img loading="lazy" src="img/67-shortcuts.jpg" alt="חלון מקשי הקיצור"><figcaption>⋮ ← מקשי קיצור, או <kbd>Ctrl</kbd>+<kbd>/</kbd>. (במק: <kbd>⌘</kbd> במקום Ctrl.)</figcaption></figure>
+ <table class="stack"><thead><tr><th>פעולה</th><th>קיצור</th></tr></thead><tbody>
+  <tr><td>הוספת שאלה</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></td></tr>
+  <tr><td>שכפול פריט</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td></tr>
+  <tr><td>מחיקת פריט</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td></tr>
+  <tr><td>הזזת פריט למעלה / למטה</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> / <kbd>J</kbd></td></tr>
+  <tr><td>תצוגה מקדימה</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td></tr>
+  <tr><td>הגדרות הטופס</td><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td></tr>
+  <tr><td>חלונית עיצוב</td><td><kbd>Alt</kbd>+<kbd>T</kbd></td></tr>
+  <tr><td>סימון תשובות כנכונות / כשגויות (בבדיקה)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> / <kbd>I</kbd></td></tr>
+  <tr><td>ביטול / ביצוע חוזר</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td></tr>
+ </tbody></table>
+ <h3>תוספים (Add-ons)</h3>
+ <div class="txt"><p>⋮ ← <b>תוספים</b> פותח את Google Workspace Marketplace. תוספים נפוצים בקרב מורים:</p></div>
+ <ul class="txt">
+  <li><b>formLimiter:</b> סוגר את הטופס אוטומטית בתאריך ושעה, או אחרי מספר תשובות מסוים.</li>
+  <li><b>Form Ranger:</b> ממלא אפשרויות של שאלה מתוך עמודה בגיליון, למשל רשימת תלמידים שמתעדכנת.</li>
+  <li><b>Choice Eliminator:</b> מעלים אפשרות אחרי שנבחרה, למשל משבצות זמן לאסיפת הורים.</li>
+  <li><b>Form Publisher / Certify'em:</b> מפיקים מסמך או תעודה אישית מכל תשובה.</li>
+ </ul>
+ <div class="warn"><b>לפני שמתקינים תוסף</b>תוספים נבנים על ידי חברות חיצוניות ומבקשים גישה לטפסים ול-Drive שלכם. בודקים את ההרשאות ואת הדירוג, ובבית ספר שואלים קודם את רכז התקשוב.</div>
+ <h3>Apps Script: אוטומציה בלי תוסף</h3>
+ <div class="txt"><p>⋮ ← <b>Apps Script</b> פותח עורך קוד שמחובר לטופס. הסקריפט הזה סוגר את הטופס. מוסיפים לו טריגר מבוסס זמן (אייקון השעון ← הוספת טריגר ← לפי זמן) כדי שירוץ בתאריך ובשעה שתבחרו:</p></div>
+ <div class="codebox"><button type="button" data-copy="c1">העתקה</button><pre id="c1">function closeForm() {
+  const form = FormApp.getActiveForm();
+  form.setAcceptingResponses(false);
+  form.setCustomClosedFormMessage('ההגשה נסגרה. תודה!');
+}</pre></div>
+ <div class="txt"><p>והסקריפט הזה שולח לכם מייל עם הציון של כל תלמיד שהגיש בוחן. מוסיפים לו טריגר "מתוך טופס ← בשליחת הטופס":</p></div>
+ <div class="codebox"><button type="button" data-copy="c2">העתקה</button><pre id="c2">function onSubmit(e) {
+  const r = e.response;
+  let score = 0;
+  r.getGradableItemResponses().forEach(i => score += i.getScore());
+  MailApp.sendEmail(
+    Session.getEffectiveUser().getEmail(),
+    'הגשה חדשה לבוחן',
+    'משיב/ה: ' + r.getRespondentEmail() + '\nציון: ' + score
+  );
+}</pre></div>
+ <div class="warn"><b>לשים לב</b>בהרצה הראשונה Google מבקש לאשר הרשאות. הסקריפט השני מניח שהטופס הוא בוחן ושהוא אוסף כתובות אימייל.</div>
+ <h3>נגישות ושימושיות</h3>
+ <ul class="txt">
+  <li>ניסוח קצר וברור, שאלה אחת בכל פעם ("האם השיעור היה מעניין <b>ו</b>ברור?" הן שתי שאלות).</li>
+  <li>לא מסתמכים על צבע בלבד, ולכל תמונה שמוסיפים כותבים כיתוב.</li>
+  <li>בודקים בטלפון, כי רוב התלמידים ממלאים ממנו.</li>
+  <li>בסולם לינארי תמיד כותבים תוויות לשני הקצוות.</li>
+ </ul>
+ <div class="do"><b>תרגול מסכם</b><ol><li>בנו עם Gemini בוחן מתוך מערך שיעור שלכם (הקלידו @ ובחרו את הקובץ) ותקנו את מה שצריך.</li><li>צרו קישור מלא מראש לכל כיתה שאתם מלמדים.</li><li>שכפלו את הבוחן כ"מועד ב'" ושנו בו שתי שאלות.</li><li>אם אתם מרגישים בנוח, הוסיפו את סקריפט הסגירה עם טריגר לסוף השבוע.</li></ol></div>
+ <div class="simbox" data-sim="m10"></div>
+ <div class="quiz" data-q="m10"></div>
+</section>
+
+<!-- ============ M11 ============ -->
+<section class="mod" id="m11">
+ <div class="mhead"><h2>11. חדר בריחה ב-Google Forms</h2><span class="meta">רמה: מתקדם · כ-50 דקות</span></div>
+ <div class="goal"><h4>בסוף הפרק תדעו</h4><ul><li>להבין איך טופס הופך לחדר בריחה: סעיף הוא חדר ואימות תשובה הוא מנעול</li><li>לבנות מנעול מספר, מנעול מילה ומנעול בחירה</li><li>לתכנן סיפור, חידות ורמזים</li><li>להפעיל חדר בריחה בכיתה ולסכם אותו</li></ul></div>
+ <h3>הרעיון</h3>
+ <div class="txt"><p>בחדר בריחה דיגיטלי התלמידים פותרים חידות כדי "לפתוח מנעולים" ולהתקדם. ב-Google Forms עושים את זה עם שני כלים שכבר למדתם: <b>סעיפים</b> (פרק 4) ו<b>אימות תשובות</b> (פרק 5). כל סעיף הוא חדר. בכל חדר יש שאלת חובה עם אימות, ואי אפשר ללחוץ "הבא" עד שמקלידים את הקוד הנכון. הודעת השגיאה המותאמת היא ה"מנעול נשאר נעול", והודעת האישור בסוף היא הדלת שנפתחת.</p></div>
+ <table class="stack"><thead><tr><th>בחדר בריחה</th><th>ב-Google Forms</th></tr></thead><tbody>
+  <tr><td>חדר</td><td>סעיף</td></tr>
+  <tr><td>רמז או חידה</td><td>תיאור הסעיף, תמונה, סרטון YouTube או קישור למסמך</td></tr>
+  <tr><td>מנעול</td><td>שאלת תשובה קצרה, חובה, עם אימות תשובה</td></tr>
+  <tr><td>"המנעול לא נפתח"</td><td>התאמה אישית של טקסט שגיאה</td></tr>
+  <tr><td>כמה חדרים נשארו</td><td>הצגת סרגל ההתקדמות</td></tr>
+  <tr><td>הדלת נפתחת</td><td>הודעת אישור אישית</td></tr>
+  <tr><td>מי ברח ראשון</td><td>חותמת הזמן של כל תשובה בלשונית התשובות או ב-Sheets</td></tr>
+ </tbody></table>
+ <h3>בונים את חדר הדוגמה</h3>
+ <div class="txt"><p>בנינו בחשבון חדר קצר: "המעבדה של פרופ' מים". סעיף 1 הוא הסיפור ושם הקבוצה, ואחריו שני חדרים עם מנעולים.</p></div>
+ <figure><img loading="lazy" src="img/70-lock-number.jpg" alt="מנעול מספרים: שאלת תשובה קצרה עם אימות מספר שווה ל-100"><figcaption><b>מנעול 1, מנעול מספרים:</b> הרמז בתיאור הסעיף. השאלה היא חובה, והאימות הוא מספר ← שווה ל- ← 100, עם הודעת השגיאה "המנעול עדיין נעול. קראו שוב את הרמז ונסו שוב".</figcaption></figure>
+ <figure><img loading="lazy" src="img/71-lock-word.jpg" alt="מנעול מילה עם ביטוי רגולרי"><figcaption><b>מנעול 2, מנעול מילה:</b> ביטוי רגולרי ← התאמות ← <code>^\s*אדים\s*$</code>. גם הודעת השגיאה עוזרת: "רמז: זו מילה אחת בת 4 אותיות".</figcaption></figure>
+ <div class="tip"><b>פטנט: הביטוי מוצג הפוך, וזה בסדר</b>בצילום רואים <code>$\s*אדים\s*^</code>, כי שדה עם עברית מוצג מימין לשמאל. בדקנו את הערך השמור: הוא <code>^\s*אדים\s*$</code>, בדיוק כמו שהקלדנו. אל תתקנו, פשוט בדקו בתצוגה מקדימה.</div>
+ <figure><img loading="lazy" src="img/72-escape-confirmation.jpg" alt="הודעת אישור של חדר בריחה"><figcaption>בהגדרות ← מצגת: הפעלנו סרגל התקדמות וכתבנו הודעת אישור "ברחתם מהמעבדה!" עם מילת סיום שמראים למורה.</figcaption></figure>
+ <h3>סוגי מנעולים</h3>
+ <table class="stack"><thead><tr><th>מנעול</th><th>איך מגדירים</th><th>דוגמה</th></tr></thead><tbody>
+  <tr><td>מספר</td><td>אימות: מספר ← שווה ל-</td><td>שנה, תוצאה של תרגיל, קוד של 3 ספרות</td></tr>
+  <tr><td>מילה</td><td>ביטוי רגולרי ← התאמות ← <code>^\s*מילה\s*$</code></td><td>מושג מהשיעור. ה-<code>\s*</code> מתיר רווחים מיותרים</td></tr>
+  <tr><td>כמה תשובות נכונות</td><td><code>^\s*(אדים|אד המים)\s*$</code></td><td>כשיש כמה ניסוחים נכונים</td></tr>
+  <tr><td>מילה באנגלית</td><td><code>(?i)^\s*paris\s*$</code></td><td>ה-<code>(?i)</code> מתעלם מאותיות גדולות וקטנות</td></tr>
+  <tr><td>כיוונים</td><td>קוד מאותיות, למשל ל=למעלה, מ=למטה, י=ימין, ש=שמאל: <code>^\s*ללימש\s*$</code></td><td>מסלול במפה או במבוך</td></tr>
+  <tr><td>בחירה (צבע, דמות, תמונה)</td><td>בחירה מרובה עם הסתעפות: הנכונה ← לחדר הבא, האחרות ← סעיף "נסו שוב" שחוזר לחדר</td><td>"איזה מהחשודים משקר?"</td></tr>
+ </tbody></table>
+ <figure><img loading="lazy" src="img/14-branching-set.jpg" alt="הסתעפות לפי תשובה"><figcaption>מנעול בחירה בנוי מהסתעפות כמו בפרק 4. בסעיף "נסו שוב" מגדירים ב"אחרי סעיף" לחזור לחדר המנעול.</figcaption></figure>
+ <div class="warn"><b>לשים לב</b>אימות בתיבות סימון בודק רק <i>כמה</i> אפשרויות סימנו, לא <i>אילו</i>, ולכן הוא לא מתאים למנעול. וחשוב: תלמידים שמבינים בקוד יכולים למצוא את הקודים בקוד המקור של הדף. זה מתאים למשחק ולתרגול, לא לבוחן עם ציון.</div>
+ <h3>מאיפה מביאים חידות</h3>
+ <ul class="txt">
+  <li><b>צופן אתב"ש:</b> א↔ת, ב↔ש, ג↔ר... כותבים את הרמז מוצפן בתיאור.</li>
+  <li><b>חידה חשבונית:</b> התשובה לתרגיל היא קוד המנעול.</li>
+  <li><b>ראשי תיבות:</b> האות הראשונה של כל תשובה בדף העבודה יוצרת מילה.</li>
+  <li><b>תמונה:</b> מספר שמסתתר בתמונה שבסעיף.</li>
+  <li><b>סרטון:</b> "מה המספר שמופיע בדקה 1:20?"</li>
+  <li><b>חדר היברידי:</b> פתקים, קודי QR או מעטפות מוסתרים בכיתה, והקוד מוקלד בטופס.</li>
+  <li><b>קישור למסמך:</b> מפה, טקסט מקור או טבלה ב-Google Docs שבה מוסתרת התשובה.</li>
+ </ul>
+ <h3>תכנון על דף</h3>
+ <div class="scroll"><table><thead><tr><th>חדר</th><th>חידה</th><th>רמז</th><th>קוד</th><th>סוג מנעול</th><th>הודעת שגיאה</th></tr></thead><tbody>
+  <tr><td>1. המעבדה</td><td>מעלות רתיחה</td><td>"בכמה מעלות מים רותחים?"</td><td>100</td><td>מספר שווה ל-</td><td>המנעול עדיין נעול</td></tr>
+  <tr><td>2. המגירה</td><td>השלמת משפט</td><td>"המים עולים לשמיים כ___"</td><td>אדים</td><td>ביטוי רגולרי</td><td>מילה אחת בת 4 אותיות</td></tr>
+  <tr><td>3. המפה</td><td>מסלול הטיפה</td><td>חיצים על מפה</td><td>ללימש</td><td>ביטוי רגולרי</td><td>עקבו אחרי החיצים מההתחלה</td></tr>
+  <tr><td>4. החשוד</td><td>מי משקר?</td><td>שלוש עדויות</td><td>החשוד השני</td><td>בחירה + הסתעפות</td><td>סעיף "נסו שוב"</td></tr>
+ </tbody></table></div>
+ <h3>בנייה שלב אחר שלב</h3>
+ <ol class="steps">
+  <li><b>סעיף 1:</b> כותרת, סיפור רקע בתיאור, ושאלת "שם הקבוצה" שהיא חובה.</li>
+  <li><b>חדר לכל חידה:</b> מוסיפים סעיף, כותבים את הרמז בתיאור (או מוסיפים תמונה או סרטון).</li>
+  <li><b>מנעול:</b> שאלת תשובה קצרה ← חובה ← ⋮ ← אימות של תשובה ← הכלל המתאים ← הודעת שגיאה.</li>
+  <li><b>הגדרות ← מצגת:</b> סרגל התקדמות, והודעת אישור "ברחתם!" עם מילת סיום.</li>
+  <li><b>בדיקה:</b> עוברים את כל החדר בתצוגה מקדימה, גם עם תשובות שגויות.</li>
+  <li><b>פרסום:</b> "כל מי שקיבל את הקישור", וקוד QR לכל קבוצה.</li>
+ </ol>
+ <h3>בכיתה</h3>
+ <ul class="txt">
+  <li>קבוצות של 3–4 עם מכשיר אחד, כך שכולם מדברים ופותרים יחד.</li>
+  <li>מכינים כרטיסי רמז למורה, לקבוצות שנתקעות יותר מ-5 דקות.</li>
+  <li>בלשונית התשובות רואים מי סיים ומתי. ב-Sheets אפשר למיין לפי חותמת זמן.</li>
+  <li>מסיימים בשיחה: איזו חידה הייתה הכי קשה, ומה למדנו מכל חדר.</li>
+ </ul>
+ <div class="tip"><b>פטנט: רמז שמופיע אחרי טעות</b>הודעת השגיאה היא מקום טוב לרמז מדורג. במקום "שגוי" כתבו "חפשו את המספר בשורה השלישית של הטקסט". זה חוסך הרבה הרמות יד.</div>
+ <div class="simbox" data-sim="m11"></div>
+ <div class="quiz" data-q="m11"></div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="mod" id="final">
+ <div class="mhead"><h2>בוחן מסכם</h2><span class="meta">13 שאלות מכל הקורס</span></div>
+ <div class="txt"><p>שאלות על מצבים שקורים בכיתה. ציון 80 ומעלה מסמן את הקורס כהושלם.</p></div>
+ <div class="quiz" data-q="final"></div>
+ <div id="cert" hidden class="do" style="text-align:center;max-width:780px"><b style="font-size:26px">כל הכבוד! סיימתם את הקורס</b>עכשיו אתם יודעים לבנות טפסים, סקרים ובחנים ב-Google Forms, מהשאלה הראשונה ועד אוטומציה.</div>
+</section>
+
+</main>
+
+<style>
+.quiz{background:var(--card);border:2px solid var(--pur);border-radius:16px;padding:20px 20px 22px;margin-top:42px;max-width:820px}
+.quiz h3{margin:0 0 4px;color:var(--ink)}
+.quiz .sub{color:var(--mute);font-size:15px;margin-bottom:16px}
+.q{border-top:1px solid var(--line);padding:16px 0 6px}
+.q p{font-weight:700;margin:0 0 10px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:44px}
+.q label:hover{border-color:var(--pur)}
+.q input{margin-top:5px;accent-color:var(--pur);width:18px;height:18px;flex:none}
+.q label.right{border-color:var(--ok);background:light-dark(#e8f5ec,#16301f)}
+.q label.wrong{border-color:var(--bad);background:light-dark(#fdecea,#3d1c1a)}
+.q .why{font-size:15px;color:var(--mute);margin:4px 0 0;display:none}
+.quiz.checked .why{display:block}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.qbtns button{border:0;border-radius:999px;padding:10px 22px;font-weight:700;min-height:44px}
+.chk{background:var(--pur);color:#fff}.rst{background:transparent;border:1px solid var(--line)!important;color:var(--ink)}
+.res{font:700 18px Rubik,sans-serif}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;max-width:820px}
+.pager a{text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);min-height:44px;display:flex;align-items:center}
+#lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:16px;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:8px;background:#fff}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 40px}
+</style>
+<div id="lb" role="dialog" aria-label="צילום מסך מוגדל"><img alt=""></div>
+<footer><div class="wrap">צילומי המסך נלקחו מ-Google Forms בממשק עברית בדצמבר 2026. Google משנה את הממשק מדי פעם, כך שייתכנו הבדלים קטנים בכפתורים ובניסוחים.</div></footer>
+
+<script>
+{
+const Q={
+m1:[
+["איפה נשמר טופס Google Forms?","במחשב, בתיקיית ההורדות","ב-Google Drive, אוטומטית עם כל שינוי","רק אחרי שלוחצים על \"שמירה\"","בתיבת הדואר של Gmail",1,"אין כפתור שמירה. כל שינוי נשמר ב-Drive, וזה מה שאומר החיווי \"כל השינויים נשמרו ב-Drive\"."],
+["שיניתם את כותרת הטופס ל\"בוחן גאוגרפיה\". מה כתוב עכשיו בשם הקובץ ב-Drive?","\"בוחן גאוגרפיה\", הוא מתעדכן לבד","\"טופס ללא כותרת\", עד שתשנו אותו בעצמכם","השם נמחק","תאריך היצירה",1,"שם הקובץ וכותרת הטופס הם שני דברים נפרדים. בטופס הדוגמה הכותרת שונתה ושם הקובץ נשאר \"טופס ללא כותרת\"."],
+["באיזו לשונית קובעים שהטופס יהיה בוחן?","שאלות","תשובות","הגדרות","עיצוב",2,"\"הגדרה כבוחן\" נמצאת בראש לשונית ההגדרות."],
+["מה עושה האייקון התחתון בסרגל הכלים הצדי (שני מלבנים)?","מוסיף סעיף חדש","מוסיף סרטון","מוחק שאלה","פותח תצוגה מקדימה",0,"שני המלבנים הם \"הוספת סעיף\": מחלקים את הטופס לעמודים."],
+["רוצים לראות את הטופס בדיוק כמו שהתלמיד יראה אותו. על מה לוחצים?","הפלטה","העין (תצוגה מקדימה)","הקישור","הכוכב",1,"אייקון העין פותח את \"מצב של תצוגה מקדימה\"."]
+],
+m2:[
+["רוצים שתלמידים יבחרו את כל התשובות הנכונות מתוך 5. איזה סוג שאלה?","בחירה מרובה","תיבות סימון","רשימה נפתחת","סולם לינארי",1,"בתיבות סימון אפשר לסמן כמה תשובות. בבחירה מרובה אפשר רק אחת."],
+["רשימה של 30 שמות מורים, ממנה בוחרים אחד. מה הכי נוח?","תיבות סימון","רשת","רשימה נפתחת","פסקה",2,"רשימה נפתחת חוסכת מקום ברשימות ארוכות, וגם מאפשרת הסתעפות."],
+["\"עד כמה נהניתם מכל אחד מ-4 המקצועות?\", על אותו סולם. איזה סוג חוסך הכי הרבה עבודה?","4 שאלות סולם לינארי","רשת של בחירה מרובה","תיבות סימון","4 שאלות פסקה",1,"ברשת יש שורות (מקצועות) ועמודות (סולם), כולן בשאלה אחת."],
+["מה נכון לגבי שאלת \"העלאת קובץ\"?","כל אחד יכול להעלות, גם בלי חשבון","הקבצים נשמרים ב-Drive של בעלי הטופס, והמשיבים צריכים להיכנס לחשבון Google","הקבצים נשלחים במייל","אפשר להעלות רק תמונות",1,"זו בדיוק האזהרה שמופיעה כשבוחרים את הסוג הזה."],
+["מה מוסיפה האפשרות \"הוספת 'אחר'\"?","עוד אפשרות ריקה","שורה שבה המשיב כותב תשובה משלו","שאלה חדשה","תיאור לשאלה",1,"\"אחר:\" מוסיפה שדה טקסט חופשי בתוך שאלת הבחירה."],
+["סולם לינארי יכול להתחיל ב:","0 או 1","כל מספר","רק 1","רק 0",0,"הסולם מתחיל ב-0 או ב-1 ונגמר במספר עד 10."]
+],
+m3:[
+["בחרתם תמונת כותרת. מה Forms עשה לבד בדוגמה שלנו?","מחק את הכותרת","הציע צבעים מתוך התמונה והחליף את צבע הטופס","הפך את הטופס לבוחן","שינה את הגופן לאנגלית",1,"בצילום רואים צבעים חדשים שנלקחו מהתמונה והצבע שנבחר אוטומטית."],
+["מאיפה אפשר להוסיף סרטון לטופס?","רק מהמחשב","מ-YouTube, בחיפוש או בהדבקת קישור","רק מ-Google Drive","אי אפשר להוסיף סרטונים",1,"אייקון הסרטון בסרגל הצדי מוסיף סרטון YouTube."],
+["למה חשוב לבדוק את הטופס בתצוגה מקדימה כשכותבים בעברית?","כי הגופנים בתפריט מיועדים בעיקר לאנגלית, ובעברית מוצג גופן חלופי","כי עברית לא נתמכת","כי הצבעים מתהפכים","אין צורך לבדוק",0,"הדפדפן מחליף גופן שאין בו עברית, ולכן התוצאה עלולה להיראות אחרת."],
+["מה ההבדל בין \"כותרת ותיאור\" לשאלה?","אין הבדל","\"כותרת ותיאור\" הוא כרטיס טקסט בלי שדה תשובה","\"כותרת ותיאור\" תמיד חובה","\"כותרת ותיאור\" מופיע רק בבוחן",1,"זה כרטיס שמחלק את הטופס לחלקים או נותן הוראות, ואין בו מקום לענות."],
+["באיזה יחס מומלץ להכין תמונת כותרת?","רבוע 1:1","אנכי 9:16","רחב ונמוך, בערך 4:1","אין חשיבות",2,"הכותרת היא רצועה רחבה ונמוכה, כמו 1600×400."]
+],
+m4:[
+["באילו סוגי שאלות אפשר להגדיר \"מעבר לסעיף על סמך התשובה\"?","תיבות סימון ורשת","בחירה מרובה ורשימה נפתחת","תשובה קצרה ופסקה","כל הסוגים",1,"הסתעפות לפי תשובה קיימת רק בבחירה מרובה וברשימה נפתחת."],
+["רוצים שמי שעונה \"לא\" יסיים מיד. איזה יעד בוחרים ל\"לא\"?","המשך לסעיף הבא","שלח את הטופס","מעבר לסעיף 1","אין דרך לעשות את זה",1,"\"שלח את הטופס\" מסיים את המילוי באותו רגע."],
+["מה המשיב רואה כשיש לטופס כמה סעיפים?","את כל השאלות בעמוד אחד","סעיף אחד בכל פעם, עם כפתור \"הבא\"","רק את הסעיף האחרון","את הסעיפים בסדר אקראי",1,"כל סעיף הוא עמוד, ועוברים בכפתור \"הבא\"."],
+["מה עלול לקרות אם מסלול מחזיר משיב לסעיף קודם?","לולאה שאין ממנה יציאה","הטופס נמחק","הציון מוכפל","שום דבר",0,"לכן בודקים כל מסלול בתצוגה מקדימה."],
+["מה קובע \"אחרי סעיף X\" בתחתית הסעיף?","את הצבע של הסעיף","לאן ממשיכים מהסעיף כשאין בו הסתעפות לפי תשובה","כמה זמן יש לענות","את מספר השאלות",1,"זה הניתוב של הסעיף כולו, וכך מחברים מסלולים חזרה לסעיף משותף."]
+],
+m5:[
+["רוצים לוודא שהקלידו כתובת מייל תקינה. איזה אימות?","מספר ← שווה ל-","טקסט ← אימייל","אורך ← מינימום","תיבות סימון ← מקסימום",1,"בסוג \"טקסט\" יש כלל \"אימייל\" שבודק את מבנה הכתובת."],
+["\"בחרו בדיוק 3 נושאים\". איך מגדירים?","אימות בתיבות סימון ← בחירה מדויקת ← 3","שאלת חובה","סולם 1 עד 3","רשת",0,"בתיבות סימון יש מינימום, מקסימום ובחירה מדויקת."],
+["מה בודק הביטוי <code>^05\\d{8}$</code>?","מספר בן 8 ספרות","10 ספרות שמתחילות ב-05","כתובת אימייל","תעודת זהות",1,"05 ועוד 8 ספרות, בין תחילת הטקסט (^) לסופו ($)."],
+["למה כדאי לכתוב הודעת שגיאה מותאמת?","כדי שהמשיב ידע בדיוק מה לתקן","זה חובה","כדי לקבל יותר ניקוד","כדי לשנות את הצבע",0,"\"יש להקליד 10 ספרות בלי מקף\" עוזר הרבה יותר מ\"קלט לא חוקי\"."],
+["הגדרתם אימות. מה עושים מיד אחר כך?","מפרסמים","בודקים בתצוגה מקדימה תשובה שאמורה להיפסל","מוחקים את השאלה","מוסיפים ניקוד",1,"בדוגמה שלנו האימות לא נקלט כראוי, וגילינו את זה רק בבדיקה."]
+],
+m6:[
+["בבוחן יש שאלות פתוחות שתבדקו בעצמכם. איזו הגדרת פרסום ציונים מתאימה?","מיד אחרי כל הגשה","מאוחר יותר, אחרי בדיקה ידנית","אף אחת","לא משנה",1,"כך התלמידים לא רואים ציון חלקי לפני שבדקתם את השאלות הפתוחות."],
+["בשאלת תשובה קצרה, \"מתי קמה המדינה?\", אילו תשובות כדאי להכניס למפתח?","רק 1948","1948 וגם תש\"ח","שום תשובה","את כל המספרים",1,"מקלידים כל ניסוח נכון שתלמיד עשוי לכתוב."],
+["באיזה סוג שאלה אין בדיקה אוטומטית?","בחירה מרובה","פסקה","רשימה נפתחת","תיבות סימון",1,"פסקה (וגם העלאת קובץ) נבדקות ידנית."],
+["מה אפשר לצרף למשוב על תשובה?","רק טקסט","טקסט, קישור וסרטון YouTube","רק תמונה","קובץ PDF",1,"בחלון הוספת המשוב יש אייקונים לקישור ולסרטון."],
+["Gemini יצר בוחן. מה עושים לפני הפרסום?","מפרסמים מיד, הוא מדויק","קוראים כל שאלה ובודקים שיש תשובה נכונה אחת ושאין טעויות","מוחקים חצי מהשאלות","משנים רק את הצבע",1,"בבוחן הדוגמה \"עיבוי\" ו\"התעבות\" הופיעו יחד, וזה אותו תהליך."],
+["בשאלת תיבות סימון עם 2 תשובות נכונות, תלמיד סימן רק אחת. כמה נקודות יקבל אוטומטית?","את כל הנקודות","חצי","אפס","נקודה אחת",2,"הניקוד האוטומטי ניתן רק כשסימנו בדיוק את כל התשובות הנכונות. אפשר לתקן ידנית."],
+["איפה מפעילים מצב בוחן?","בעיצוב","בהגדרות ← הגדרה כבוחן","בתשובות","בתפריט ⋮",1,"זה המתג הראשון בלשונית ההגדרות."]
+],
+m7:[
+["תלמידים בלי חשבון Google צריכים לענות. איזו הגדרה תמנע מהם?","הצגת סרגל התקדמות","הגבלה לתשובה אחת לכל משיב","ערבוב סדר השאלות","הודעת אישור",1,"ההגבלה לתשובה אחת מחייבת כניסה לחשבון Google."],
+["מה ההבדל בין \"מאומתות\" ל\"קלט של משיבים\" באיסוף אימייל?","אין הבדל","במאומתות הכתובת נלקחת מהחשבון. בקלט המשיב מקליד אותה ואין אימות","קלט של משיבים מחייב כניסה","מאומתות שולחות SMS",1,"באפשרות המאומתת אי אפשר להקליד כתובת של מישהו אחר."],
+["ערבוב סדר השאלות בטופס עם סעיפים:","מערבב את כל השאלות מכל הסעיפים","מערבב את השאלות בתוך כל סעיף","מערבב רק את הסעיפים","לא עובד",1,"השאלות מתערבבות בתוך הסעיף, והסעיפים נשארים בסדר."],
+["מה אפשר לשנות ב\"הודעת אישור\"?","את מה שהמשיב רואה אחרי השליחה","את צבע הכפתור","את כתובת הטופס","את הציון",0,"כותבים הודעה אישית, אפשר גם עם קישור."],
+["\"שליחת עותק של התשובות למי שכתב אותן\" זמינה רק כש:","הטופס הוא בוחן","אוספים כתובות אימייל","יש סעיפים","יש תמונת כותרת",1,"בלי כתובת אין לאן לשלוח את העותק. כך כתוב גם בהגדרה עצמה."]
+],
+m8:[
+["יצרתם טופס חדש ושלחתם קישור, אבל אף אחד לא מצליח לענות. מה כנראה חסר?","תמונת כותרת","לחיצה על \"פרסום\"","שאלת חובה","איסוף אימייל",1,"טופס חדש הוא טיוטה עד שמפרסמים אותו."],
+["איזה קישור אסור לשלוח לתלמידים?","קישור forms.gle","קישור העורך, שמסתיים ב-edit","קישור המשיב","קוד QR של קישור המשיב",1,"קישור העורך מיועד לשותפים. לתלמידים שולחים את קישור המשיב."],
+["מה הבעיה בהוספת תלמיד כשותף בעריכה?","אין בעיה","הוא יוכל לערוך שאלות ולראות את כל התשובות של כולם","הוא לא יוכל לענות","הטופס יימחק",1,"עורכים רואים הכול, כולל פרטים אישיים."],
+["רוצים שהטופס יופיע בתוך אתר בית הספר. מה משתמשים?","קישור מקוצר","הטמעת HTML (iframe)","הדפסה","יצירת עותק",1,"⋮ ← הטמעת HTML נותן קוד iframe להדבקה באתר."],
+["\"גישה מוגבלת\" בתצוגת משיב/ה אומרת ש:","רק מי שהוספתם בשם יכול לענות","כל אחד יכול לענות","אף אחד לא יכול לענות","רק עורכים יכולים לענות",0,"מוסיפים אנשים או קבוצות, ורק הם יכולים להשיב."]
+],
+m9:[
+["איפה רואים ממוצע וחציון של הציונים בבוחן?","בלשונית תשובות ← סיכום","בהגדרות","בעיצוב","בתפריט ⋮",0,"בראש הסיכום מופיעים \"נתוני ציונים\"."],
+["רוצים לתת ניקוד ידני לאותה תשובה שחזרה אצל הרבה תלמידים. איזו תצוגה הכי יעילה?","סיכום","שאלה","יחידה","Sheets",1,"בתצוגת \"שאלה\" התשובות הזהות מקובצות ומקבלות ניקוד יחד."],
+["מה היתרון של קישור התשובות ל-Google Sheets?","כל תשובה נכנסת כשורה בזמן אמת, ואפשר למיין ולחשב","זה מגדיל את הטופס","זה מוחק תשובות כפולות","זה מתרגם את התשובות",0,"הגיליון מתעדכן עם כל תשובה חדשה."],
+["לפני \"מחיקת כל התגובות\" כדאי:","לא לעשות כלום","להוריד CSV או לקשר ל-Sheets כגיבוי","לשנות צבע","להוסיף שאלה",1,"אחרי המחיקה אי אפשר לשחזר את התשובות."],
+["מה אומרת לכם הרשימה \"שאלות עם אחוז גבוה של תשובות שגויות\"?","מה כדאי ללמד שוב, או איזו שאלה לבדוק","מי העתיק","מי לא ענה","כמה זמן לקח הבוחן",0,"בדוגמה זו הייתה שאלה עם שתי תשובות נכונות."]
+],
+m10:[
+["מה עושה \"טופס מלא מראש\"?","יוצר קישור שבו חלק מהתשובות כבר ממולאות","ממלא את הטופס במקום התלמידים","מוחק תשובות","מעתיק את הטופס",0,"התשובות שבחרתם נשמרות בכתובת הקישור."],
+["איך נותנים ל-Gemini לבנות שאלות מתוך מערך שיעור ב-Drive?","מדביקים את כל הטקסט","מקלידים @ ובוחרים את הקובץ","שולחים אותו במייל","אי אפשר",1,"בתיבת הבקשה כתוב: \"כדי לכלול תוכן מהקבצים שלך, צריך להקליד את התו @\"."],
+["מה הקיצור לשכפול שאלה?","Ctrl+C","Ctrl+Shift+D","Alt+D","Ctrl+E",1,"Ctrl+Shift+D: \"יצירת עותק משוכפל של פריט\"."],
+["רוצים לסגור את הטופס אוטומטית ביום חמישי ב-20:00. מה אפשר להשתמש?","תוסף כמו formLimiter, או Apps Script עם טריגר זמן","הודעת אישור","ערבוב שאלות","תצוגה מקדימה",0,"שתי הדרכים עובדות. הסקריפט בפרק משתמש ב-setAcceptingResponses(false)."],
+["שולחים לעמיתים תבנית כך שכל אחד יקבל עותק משלו. במה מחליפים את edit בקישור?","view","copy","share","new",1,"קישור שמסתיים ב-/copy מציע ליצור עותק."],
+["מה עדיף לבדוק לפני שמתקינים תוסף?","את ההרשאות שהוא מבקש ואת הדירוג, ובבית ספר לשאול את רכז התקשוב","רק את הצבע","כלום","שהוא בחינם",0,"תוספים חיצוניים מקבלים גישה לטפסים ול-Drive שלכם."]
+],
+m11:[
+["מה ב-Google Forms ממלא את התפקיד של \"מנעול\" בחדר בריחה?","שאלת חובה עם אימות תשובה","תמונת כותרת","ערבוב שאלות","הודעת אישור",0,"בלי תשובה שעוברת את האימות אי אפשר ללחוץ \"הבא\"."],
+["מה עושה הביטוי <code>^\\s*אדים\\s*$</code> עם \"תואם\"?","מקבל רק \"אדים\", גם עם רווחים לפניה ואחריה","מקבל כל מילה שמכילה אדים","מקבל רק מספרים","בודק אימייל",0,"<code>^</code> ו-<code>$</code> מחייבים התאמה מלאה, ו-<code>\\s*</code> מתיר רווחים."],
+["למה אימות בתיבות סימון לא מתאים למנעול?","כי הוא בודק רק כמה אפשרויות סומנו, לא אילו","כי הוא לא קיים","כי הוא מוחק תשובות","כי הוא עובד רק בבוחן",0,"אפשר לדרוש \"בדיוק 3\", אבל לא אילו שלוש."],
+["איך בונים מנעול של בחירה (למשל \"מי החשוד?\")?","בחירה מרובה עם הסתעפות: הנכונה לחדר הבא, האחרות לסעיף \"נסו שוב\" שחוזר","תיבות סימון עם אימות","תשובה קצרה בלי אימות","רשת",0,"הסעיף \"נסו שוב\" מגדיר ב\"אחרי סעיף\" חזרה לחדר."],
+["איפה כדאי לשים רמז שמופיע רק אחרי טעות?","בהתאמה האישית של טקסט השגיאה","בשם הקובץ","בתמונת הכותרת","בהודעת האישור",0,"הודעת השגיאה מופיעה רק כשהקוד שגוי."],
+["למה לא להשתמש בחדר בריחה בטופס כבוחן עם ציון?","כי תלמידים שמבינים בקוד יכולים למצוא את הקודים בקוד המקור של הדף","כי אי אפשר לשתף אותו","כי הוא לא שומר תשובות","כי אין בו סעיפים",0,"הוא מעולה למשחק ולתרגול, אבל לא לבדיקה רשמית."]
+],
+final:[
+["מורה רוצה טופס הרשמה לטיול: מי שעונה \"משתתף\" ממלא פרטי בריאות, ומי שעונה \"לא משתתף\" מסיים. מה צריך?","תיבות סימון","שאלת בחירה מרובה עם הסתעפות לסעיף פרטי הבריאות, ו\"שלח את הטופס\" ל\"לא\"","שני טפסים נפרדים","רשת",1,"הסתעפות לפי תשובה, עם \"שלח את הטופס\" כיעד ל\"לא\"."],
+["בוחן תרגול שבו התלמידים רואים מיד ציון, את הטעויות ואת ההסבר. מה מגדירים?","פרסום ציונים מיד, הצגת תשובות שגויות ומשוב לתשובות","פרסום ציונים מאוחר יותר","בלי מצב בוחן","רק סעיפים",0,"פרסום מיידי ומשוב מסבירים הופכים את הבוחן לכלי למידה."],
+["\"טלפון של הורה\" צריך להיות 10 ספרות שמתחילות ב-05. מה מגדירים?","מספר ← גדול מ-","ביטוי רגולרי ← תואם ← ^05\\d{8}$","אורך ← מקסימום 10","טקסט ← מכיל 05",1,"רק ביטוי רגולרי בודק גם את ההתחלה וגם את מספר הספרות."],
+["התלמידים שלכם בלי חשבונות Google. איזה צירוף יעבוד?","העלאת קובץ ואימייל מאומת","פרסום עם \"כל מי שקיבל את הקישור\", בלי הגבלה לתשובה אחת ובלי העלאת קובץ","הגבלה לתשובה אחת","גישה מוגבלת",1,"כל אחת מהאפשרויות האחרות מחייבת כניסה לחשבון."],
+["רוצים טופס אחד לשלוש כיתות, ושהכיתה תמולא אוטומטית. מה הפתרון?","שלושה טפסים","קישור מלא מראש לכל כיתה","הסתעפות","ערבוב שאלות",1,"כל כיתה מקבלת קישור עם הכיתה כבר מסומנת."],
+["מה ההבדל בין פסקה לתשובה קצרה בבוחן?","אין הבדל","תשובה קצרה נבדקת אוטומטית מול רשימת תשובות, פסקה נבדקת ידנית","פסקה נבדקת אוטומטית","תשובה קצרה לא נשמרת",1,"למפתח של תשובה קצרה מכניסים כל ניסוח נכון. פסקה בודקים בעצמכם."],
+["בסיכום רואים ש-80% טעו בשאלה 4, ורובם בחרו באותו מסיח. מה הצעד הנבון?","למחוק את השאלה","לבדוק את השאלה, ואם היא תקינה ללמד שוב את המושג","להוריד ציון לכולם","להתעלם",1,"או שהשאלה בעייתית, או שיש תפיסה שגויה משותפת. בשני המקרים יש מה לעשות."],
+["שותפה לצוות צריכה לערוך את הבוחן איתכם. מה עושים?","שולחים לה את קישור המשיב","מוסיפים אותה כעורכת בחלון השיתוף","שולחים צילום מסך","מדפיסים",1,"בתצוגת עריכה מוסיפים אנשים בשם."],
+["רוצים מועד ב' לבוחן, עם אותו עיצוב ובלי התשובות של מועד א'. מה עושים?","⋮ ← יצירת עותק, ומשנים שאלות","מוחקים את כל התשובות","יוצרים מאפס","מבטלים פרסום",0,"העותק שומר שאלות ועיצוב בלי התשובות."],
+["איזו תוספת מורידה את הסיכוי להעתקה בין תלמידים?","ערבוב סדר השאלות וסידור אקראי של האפשרויות","תמונת כותרת","הודעת אישור","סרגל התקדמות",0,"כל תלמיד רואה סדר שונה."],
+["השאלון ארוך: 25 שאלות. מה יעזור לתלמידים להשלים אותו?","לחלק לסעיפים ולהציג סרגל התקדמות","להגדיל את הגופן","לבטל שאלות חובה","להוסיף עוד שאלות",0,"עמודים קצרים וסרגל התקדמות מראים כמה נשאר."],
+["בחדר בריחה, תלמידים מקלידים \"אדים \" עם רווח בסוף ונחסמים. מה מתקנים?","מוחקים את האימות","משנים את הביטוי ל-^\\s*אדים\\s*$","מוסיפים תמונה","מכבים את החובה",1,"<code>\\s*</code> מתיר רווחים לפני המילה ואחריה."],
+["מה הדרך הכי מהירה ליצור 8 שאלות סולם באותו מבנה?","לבנות אחת ולשכפל (Ctrl+Shift+D)","לייבא מאפס כל פעם","להשתמש ברשת בלבד","לכתוב הכול בפסקה",0,"שכפול מעתיק את הסוג, האפשרויות והתוויות."]
+]};
+
+const L=["א","ב","ג","ד"];
+let done={};try{done=JSON.parse(localStorage.getItem('gfDone')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('gfDone',JSON.stringify(done))}catch(e){}};
+const esc=s=>s;
+document.querySelectorAll('.quiz').forEach(box=>{
+ const k=box.dataset.q,qs=Q[k];
+ box.innerHTML=`<h3>${k==='final'?'הבוחן המסכם':'בוחן קצר על הפרק'}</h3><div class="sub">${qs.length} שאלות · עם 80% ומעלה ${k==='final'?'הקורס':'הפרק'} מסומן כהושלם</div>`+
+ qs.map((q,i)=>{const ord=[0,1,2,3].sort(()=>Math.random()-.5);return `<div class="q" data-a="${ord.indexOf(q[5])}"><p>${i+1}. ${q[0]}</p>${ord.map((o,j)=>`<label><input type="radio" name="${k}${i}" value="${j}"><span>${q[o+1]}</span></label>`).join('')}<div class="why">${q[6]}</div></div>`}).join('')+
+ `<div class="qbtns"><button type="button" class="chk">בדיקה</button><button type="button" class="rst">ניסיון חוזר</button><span class="res" aria-live="polite"></span></div>`;
+ box.querySelector('.chk').onclick=()=>{
+  let ok=0,ans=0;
+  box.querySelectorAll('.q').forEach(q=>{const a=+q.dataset.a,s=q.querySelector('input:checked');q.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('right','wrong');if(j===a)l.classList.add('right')});if(s){ans++;if(+s.value===a)ok++;else s.closest('label').classList.add('wrong')}});
+  box.classList.add('checked');
+  const pct=Math.round(ok/qs.length*100),r=box.querySelector('.res');
+  r.textContent=`${ok} מתוך ${qs.length} (${pct}%)`+(ans<qs.length?` · ${qs.length-ans} בלי תשובה`:'')+(pct>=80?' · מצוין, הושלם!':' · כדאי לחזור על הפרק ולנסות שוב');
+  r.style.color=pct>=80?'var(--ok)':'var(--bad)';
+  if(pct>=80){done[k]=1;save();paint()}
+ };
+ box.querySelector('.rst').onclick=()=>{box.classList.remove('checked');box.querySelectorAll('input').forEach(i=>i.checked=false);box.querySelectorAll('label').forEach(l=>l.classList.remove('right','wrong'));box.querySelector('.res').textContent=''};
+});
+
+const order=['home','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','final'];
+const names={};document.querySelectorAll('#nav a').forEach(a=>names[a.hash.slice(1)]=a.textContent);
+order.forEach((id,i)=>{if(id==='home')return;const s=document.getElementById(id);const p=document.createElement('div');p.className='pager';p.innerHTML=(i>0?`<a href="#${order[i-1]}">→ ${names[order[i-1]]}</a>`:'<span></span>')+(i<order.length-1?`<a href="#${order[i+1]}">${names[order[i+1]]} ←</a>`:'<span></span>');s.appendChild(p)});
+
+function paint(){
+ const n=order.filter(o=>o!=='home').filter(o=>done[o]).length,t=order.length-1;
+ document.getElementById('progBar').style.width=(n/t*100)+'%';
+ document.getElementById('progTxt').textContent=n?`השלמתם ${n} מתוך ${t} חלקים`:'עוד לא סיימתם אף פרק';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('done',!!done[a.hash.slice(1)]));
+ document.getElementById('cert').hidden=!done.final;
+}
+function route(){
+ let h=location.hash.slice(1);if(!order.includes(h))h='home';
+ document.querySelectorAll('section.mod').forEach(s=>s.classList.toggle('show',s.id===h));
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+h;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
+}
+addEventListener('hashchange',()=>{route();document.querySelector('nav.mods').scrollIntoView()});
+route();paint();
+
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(im){li.src=im.src;li.alt=im.alt;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='הועתק ✓'}catch(e){b.textContent='סמנו והעתיקו ידנית'}});
+}
+</script>
+<script src="sim.js"></script>
+</body>
+</html>
