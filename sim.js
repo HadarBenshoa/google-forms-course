@@ -197,7 +197,7 @@ function render(){
 function tasksHTML(){
  const list=T[CH]||[];const st=list.map(t=>!!t[1](F));const n=st.filter(Boolean).length;
  if(n===list.length&&list.length){const d=doneMap();if(!d[CH]){d[CH]=1;try{localStorage.setItem('gfSimDone',JSON.stringify(d))}catch(e){}}}
- return `<aside class="sv-tasks ${U.tasks?'':'mini'}"><div class="sv-th"><button type="button" class="sv-tog" data-a="tasks" aria-expanded="${U.tasks}">תרגול · ${CHN[CH]} <b>${n}/${list.length}</b></button><button type="button" class="sv-x" data-a="close" aria-label="סגירת הסימולטור">✕</button></div>
+ return `<aside class="sv-tasks ${U.tasks?'':'mini'}"><div class="sv-th"><button type="button" class="sv-tog" data-a="tasks" aria-expanded="${U.tasks}">תרגול · ${CHN[CH]} <b>${n}/${list.length}</b></button><button type="button" class="sv-x" data-a="close">חזרה לקורס ✕</button></div>
  <div class="sv-tb"><div class="sv-pbar"><i style="width:${list.length?n/list.length*100:0}%"></i></div><ol>${list.map((t,i)=>`<li class="${st[i]?'ok':''}">${E(t[0])}</li>`).join('')}</ol>
  ${n===list.length?'<p class="sv-win-msg">כל המשימות הושלמו. כל הכבוד!</p>':''}
  <p class="sv-note">זה סימולטור שמתנהג כמו Google Forms. מה שתבנו נשמר בדפדפן שלכם ולא בחשבון Google.</p>

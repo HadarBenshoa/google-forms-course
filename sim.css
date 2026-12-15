@@ -18,7 +18,7 @@ nav.mods a.sim::before{content:"▣";font-size:11px;color:var(--pur2)}
 .sv-th{display:flex;align-items:center;gap:6px;padding:12px 12px 10px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff}
 .sv-tog{flex:1;text-align:start;background:none;border:0;font:700 16px Rubik,sans-serif;padding:6px 4px;min-height:40px}
 .sv-tog b{color:#673ab7;margin-inline-start:6px}
-.sv-x{background:#f1f3f4;border:0;border-radius:50%;width:40px;height:40px;font-size:18px}
+.sv-x{background:#673ab7;color:#fff!important;border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;white-space:nowrap}
 .sv-tb{padding:12px 16px 20px}
 .sv-tb ol{padding-inline-start:22px;margin:12px 0}
 .sv-tb li{margin-bottom:9px}
