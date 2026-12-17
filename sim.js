@@ -498,5 +498,5 @@ function paintCards(){const d=doneMap();document.querySelectorAll('.simbox').for
  b.innerHTML=`<div class="sb-h"><b>תרגול מעשי בסימולטור</b><span>${d[c]?'✓ הושלם':n?`${n}/${list.length} משימות`:`${list.length} משימות`}</span></div><p>עורך דמה שנראה ומתנהג כמו Google Forms. מבצעים את המשימות, והסימולטור בודק כל אחת ומסמן ✓.</p><ol>${list.map((t,i)=>`<li class="${st[i]?'ok':''}">${E(t[0])}</li>`).join('')}</ol><button type="button" class="go sb-open" data-open="${c}">${n?'המשך התרגול':'פתיחת הסימולטור'} ←</button>`});
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('sim',!!d[a.hash.slice(1)]));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
-paintCards();
+paintCards();window.gfRepaint=paintCards;
 }

@@ -116,6 +116,7 @@ pre{background:#1d1530;color:#efeaff;padding:16px;border-radius:12px;direction:l
   <li><b>תרגול בסימולטור:</b> עורך דמה שנראה ומתנהג כמו Google Forms. מבצעים בו משימות, והוא בודק כל אחת ומסמן ✓. אפשר לטעות ולהתחיל מחדש בלי לגעת בחשבון האמיתי.</li>
   <li><b>בוחן קצר:</b> 5–7 שאלות. עם 80% ומעלה הפרק מסומן כ"הושלם".</li>
  </ol>
+ <div class="tip"><b>לומדים בכמה מכשירים?</b>ההתקדמות נשמרת בדפדפן. כדי להמשיך במכשיר אחר, צרו <a href="#certificate">קוד התקדמות</a> והדביקו אותו שם.</div>
  <div class="tip"><b>לפני שמתחילים</b>צריך רק חשבון Google (Gmail או חשבון של בית הספר). פותחים את <a href="https://forms.google.com">forms.google.com</a> בטאב נוסף ועובדים לצד הקורס. אם הממשק שלכם באנגלית, משנים שפה בהגדרות חשבון Google תחת "שפה".</div>
  <h3>שני טפסי הדוגמה שליוו את הצילומים</h3>
  <div class="duo">
@@ -618,10 +619,23 @@ pre{background:#1d1530;color:#efeaff;padding:16px;border-radius:12px;direction:l
  .mkcert button,.certbtns button{border:0}
  #certOut img{display:block;width:100%;max-width:1000px;border-radius:10px;box-shadow:0 10px 30px #0003}
  .certbtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+ .xfer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:900px;margin:16px 0}
+ .xrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+ .xrow input{flex:1 1 260px;font:15px ui-monospace,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+ .xrow button{border:0}.xrow .go.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
  .certbtns .go.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
  </style>
  <div class="mhead"><h2>תעודת סיום</h2><span class="meta" id="certCount"></span></div>
  <div class="txt"><p>התעודה נפתחת אחרי שמסיימים את כל המטלות בקורס: בוחן ותרגול בסימולטור בכל אחד מ-11 הפרקים, ואת הבוחן המסכם. בוחן נחשב מושלם מ-80% ומעלה, ותרגול כשכל המשימות שלו מסומנות ✓.</p></div>
+<div class="xfer" id="transfer">
+  <h3 style="margin-top:0">העברת ההתקדמות לדפדפן או למכשיר אחר</h3>
+  <p>ההתקדמות נשמרת בדפדפן שבו לומדים. כדי להמשיך במחשב אחר, בטלפון או בדפדפן אחר: יוצרים כאן קוד, שולחים אותו לעצמכם (בוואטסאפ או במייל) ומדביקים אותו בדפדפן השני. כדאי ליצור קוד חדש בסוף כל יום למידה.</p>
+  <div class="xrow"><button type="button" class="go" id="xMake">יצירת קוד ההתקדמות שלי</button></div>
+  <div class="xrow" id="xOutRow" hidden><input id="xOut" readonly dir="ltr" aria-label="קוד ההתקדמות"><button type="button" class="go alt" id="xCopy">העתקה</button></div>
+  <div class="xrow"><input id="xIn" dir="ltr" placeholder="הדביקו כאן קוד מדפדפן אחר" aria-label="הדבקת קוד התקדמות"><button type="button" class="go alt" id="xLoad">שחזור ההתקדמות</button></div>
+  <p id="xMsg" aria-live="polite" style="font-weight:700;margin:6px 0 0"></p>
+  <p style="font-size:14px;color:var(--mute);margin:6px 0 0">הקוד מעביר את הבחנים והתרגולים שהושלמו ואת השם לתעודה. תרגול בסימולטור שעוד לא הסתיים לא עובר, אז כדאי לסיים אותו לפני המעבר.</p>
+ </div>
  <ul class="req" id="certReq"></ul>
  <div id="certLocked" class="lock"><b>🔒 התעודה עדיין נעולה</b><span id="certLeft"></span></div>
  <div id="certOpen" hidden>
@@ -845,6 +859,24 @@ async function makeCert(){
  const pr=document.getElementById('certPrint');
  if(pr)pr.onclick=()=>{try{const w=window.open('','_blank');w.document.write(`<title>תעודת סיום</title><style>@page{size:landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${url}" onload="print()">`);w.document.close()}catch(e){hint.textContent='ההדפסה לא זמינה כאן. הורידו את התעודה והדפיסו אותה.'}};
 }
+
+/* ---- קוד התקדמות ---- */
+const ALLK=[...CH11,'final'];
+const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+const chk=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')};
+function makeCode(){const sd=simDone();let q=0,sm=0;ALLK.forEach((k,i)=>{if(done[k])q|=1<<i});CH11.forEach((k,i)=>{if(sd[k])sm|=1<<i});
+ let n='';try{n=localStorage.getItem('gfCertName')||document.getElementById('certName').value.trim()}catch(e){}
+ const body=b64e(JSON.stringify({q,s:sm,n}));return 'GF1.'+body+'.'+chk(body)}
+function readCode(c){const m=/^GF1\.([A-Za-z0-9_-]+)\.([0-9a-z]{3})$/.exec(c.trim());if(!m||chk(m[1])!==m[2])return null;try{return JSON.parse(b64d(m[1]))}catch(e){return null}}
+const xm=document.getElementById('xMsg'),say=(t,ok)=>{xm.textContent=t;xm.style.color=ok?'var(--ok)':'var(--bad)'};
+document.getElementById('xMake').onclick=()=>{const c=makeCode();const o=document.getElementById('xOut');o.value=c;document.getElementById('xOutRow').hidden=false;o.select();const n=Object.keys(done).filter(k=>ALLK.includes(k)&&done[k]).length+Object.keys(simDone()).filter(k=>CH11.includes(k)).length;say(`הקוד מוכן: הוא שומר ${n} מטלות שהושלמו. העתיקו אותו ושלחו לעצמכם.`,1)};
+document.getElementById('xCopy').onclick=async()=>{const o=document.getElementById('xOut');try{await navigator.clipboard.writeText(o.value);say('הקוד הועתק.',1)}catch(e){o.select();say('סמנו את הקוד והעתיקו אותו ידנית (Ctrl+C).',1)}};
+document.getElementById('xLoad').onclick=()=>{const d=readCode(document.getElementById('xIn').value);if(!d){say('הקוד לא תקין. בדקו שהעתקתם את כולו, מ-GF1 ועד הסוף.');return}
+ ALLK.forEach((k,i)=>{if(d.q&1<<i)done[k]=1});save();
+ const sd=simDone();CH11.forEach((k,i)=>{if(d.s&1<<i)sd[k]=1});try{localStorage.setItem('gfSimDone',JSON.stringify(sd))}catch(e){}
+ if(d.n){try{localStorage.setItem('gfCertName',d.n)}catch(e){}document.getElementById('certName').value=d.n}
+ paint();paintCert();if(window.gfRepaint)window.gfRepaint();document.getElementById('xIn').value='';say('ההתקדמות שוחזרה! המטלות שהושלמו מסומנות עכשיו גם בדפדפן הזה.',1)};
 document.getElementById('certMake').onclick=makeCert;
 document.getElementById('certName').addEventListener('keydown',e=>{if(e.key==='Enter')makeCert()});
 
