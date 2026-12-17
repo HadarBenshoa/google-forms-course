@@ -829,8 +829,21 @@ async function makeCert(){
  x.fillStyle='#1b2340';x.direction='ltr';fit(ds,'600 S Assistant, sans-serif',50,270);x.fillText(ds,636,1458);
  let url='';try{url=c.toDataURL('image/png')}catch(e){}
  if(!url){out.innerHTML='<p>לא הצלחנו להפיק את התעודה בדפדפן הזה. נסו לפתוח את הקורס בדפדפן אחר.</p>';return}
- out.innerHTML=`<img src="${url}" alt="תעודת סיום של ${nm.replace(/[<>"&]/g,'')} בקורס ${COURSE}"><div class="certbtns"><a class="go" id="certDl" href="${url}" download="תעודת סיום - קורס Google Forms.png">הורדת התעודה</a><button type="button" class="go alt" id="certPrint">הדפסה</button></div><p class="txt" style="font-size:15px;color:var(--mute)">אם ההורדה לא מתחילה, לחצו לחיצה ימנית על התעודה (או לחיצה ארוכה בטלפון) ובחרו "שמירת תמונה".</p>`;
- document.getElementById('certPrint').onclick=()=>{try{const w=window.open('','_blank');w.document.write(`<title>תעודת סיום</title><style>@page{size:landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${url}" onload="print()">`);w.document.close()}catch(e){try{print()}catch(_){}}};
+ const inClaude=!!(window.claude&&window.claude.use);
+ out.innerHTML=`<img src="${url}" alt=""><div class="certbtns"><button type="button" class="go" id="certDl">הורדת התעודה</button>${inClaude?'':'<button type="button" class="go alt" id="certPrint">הדפסה</button>'}</div><p class="txt" id="certHint" style="font-size:15px;color:var(--mute)">אם ההורדה לא עובדת, לחצו לחיצה ימנית על התעודה (או לחיצה ארוכה בטלפון) ובחרו "שמירת תמונה".</p>`;
+ out.querySelector('img').alt='תעודת סיום של '+nm+' בקורס '+COURSE;
+ const FN='תעודת סיום - קורס Google Forms.png',hint=document.getElementById('certHint'),btn=document.getElementById('certDl');
+ const dlP=inClaude?window.claude.use('downloads').catch(()=>null):null;
+ if(dlP)dlP.then(d=>{if(!d){btn.hidden=true;hint.textContent='כדי לשמור: לחצו לחיצה ימנית על התעודה (או לחיצה ארוכה בטלפון) ובחרו "שמירת תמונה".'}});
+ btn.onclick=async()=>{
+  if(!inClaude){const a=document.createElement('a');a.href=url;a.download=FN;document.body.appendChild(a);a.click();a.remove();return}
+  const d=await dlP;if(!d){btn.hidden=true;return}
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  try{await d.save({filename:FN,data:blob});hint.textContent='התעודה נשמרה.'}
+  catch(e){hint.textContent=e&&e.code==='declined'?'ההורדה בוטלה. אפשר ללחוץ שוב בכל רגע.':e&&e.code==='rate_limited'?'רגע, יש כבר חלון שמירה פתוח. נסו שוב בעוד כמה שניות.':'לא הצלחנו להוריד כאן. לחצו לחיצה ימנית (או ארוכה) על התעודה ובחרו "שמירת תמונה".'}
+ };
+ const pr=document.getElementById('certPrint');
+ if(pr)pr.onclick=()=>{try{const w=window.open('','_blank');w.document.write(`<title>תעודת סיום</title><style>@page{size:landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${url}" onload="print()">`);w.document.close()}catch(e){hint.textContent='ההדפסה לא זמינה כאן. הורידו את התעודה והדפיסו אותה.'}};
 }
 document.getElementById('certMake').onclick=makeCert;
 document.getElementById('certName').addEventListener('keydown',e=>{if(e.key==='Enter')makeCert()});
