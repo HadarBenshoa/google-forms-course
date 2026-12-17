@@ -62,7 +62,7 @@ nav.mods a.done::after{content:"✓";color:var(--ok);font-weight:800}
 nav.mods a.on.done::after{color:var(--acc)}
 </style>
 <nav class="mods" aria-label="פרקי הקורס"><div class="scroll" id="nav">
- <a href="#home">מבוא</a><a href="#m1">1. צעדים ראשונים</a><a href="#m2">2. סוגי שאלות</a><a href="#m3">3. עיצוב</a><a href="#m4">4. סעיפים והסתעפות</a><a href="#m5">5. אימות תשובות</a><a href="#m6">6. בחנים וציונים</a><a href="#m7">7. הגדרות</a><a href="#m8">8. פרסום ושיתוף</a><a href="#m9">9. ניתוח תשובות</a><a href="#m10">10. מתקדמים ופטנטים</a><a href="#m11">11. חדר בריחה</a><a href="#final">בוחן מסכם</a>
+ <a href="#home">מבוא</a><a href="#m1">1. צעדים ראשונים</a><a href="#m2">2. סוגי שאלות</a><a href="#m3">3. עיצוב</a><a href="#m4">4. סעיפים והסתעפות</a><a href="#m5">5. אימות תשובות</a><a href="#m6">6. בחנים וציונים</a><a href="#m7">7. הגדרות</a><a href="#m8">8. פרסום ושיתוף</a><a href="#m9">9. ניתוח תשובות</a><a href="#m10">10. מתקדמים ופטנטים</a><a href="#m11">11. חדר בריחה</a><a href="#final">בוחן מסכם</a><a href="#certificate">תעודה</a>
 </div></nav>
 
 <style>
@@ -602,9 +602,33 @@ pre{background:#1d1530;color:#efeaff;padding:16px;border-radius:12px;direction:l
  <div class="mhead"><h2>בוחן מסכם</h2><span class="meta">13 שאלות מכל הקורס</span></div>
  <div class="txt"><p>שאלות על מצבים שקורים בכיתה. ציון 80 ומעלה מסמן את הקורס כהושלם.</p></div>
  <div class="quiz" data-q="final"></div>
- <div id="cert" hidden class="do" style="text-align:center;max-width:780px"><b style="font-size:26px">כל הכבוד! סיימתם את הקורס</b>עכשיו אתם יודעים לבנות טפסים, סקרים ובחנים ב-Google Forms, מהשאלה הראשונה ועד אוטומציה.</div>
+ <div id="cert" hidden class="do" style="text-align:center;max-width:780px"><b style="font-size:26px">כל הכבוד! סיימתם את הקורס</b>עכשיו אתם יודעים לבנות טפסים, סקרים ובחנים ב-Google Forms, מהשאלה הראשונה ועד אוטומציה.<br><a class="go" href="#certificate" style="margin-top:12px">לתעודת הסיום ←</a></div>
 </section>
 
+<section class="mod" id="certificate">
+ <style>
+ .req{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;max-width:900px;margin:16px 0 24px;padding:0;list-style:none}
+ .req li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+ .req li a{text-decoration:none;font-weight:600}
+ .req .st{font-size:14px;white-space:nowrap}.req .y{color:var(--ok);font-weight:700}.req .n{color:var(--bad)}
+ .lock{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:22px;max-width:780px;text-align:center}
+ .lock b{display:block;font:700 22px Rubik,sans-serif;margin-bottom:6px}
+ .mkcert{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:780px;margin:10px 0 18px}
+ .mkcert input{flex:1 1 240px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--pur);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+ .mkcert button,.certbtns button{border:0}
+ #certOut img{display:block;width:100%;max-width:1000px;border-radius:10px;box-shadow:0 10px 30px #0003}
+ .certbtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+ .certbtns .go.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+ </style>
+ <div class="mhead"><h2>תעודת סיום</h2><span class="meta" id="certCount"></span></div>
+ <div class="txt"><p>התעודה נפתחת אחרי שמסיימים את כל המטלות בקורס: בוחן ותרגול בסימולטור בכל אחד מ-11 הפרקים, ואת הבוחן המסכם. בוחן נחשב מושלם מ-80% ומעלה, ותרגול כשכל המשימות שלו מסומנות ✓.</p></div>
+ <ul class="req" id="certReq"></ul>
+ <div id="certLocked" class="lock"><b>🔒 התעודה עדיין נעולה</b><span id="certLeft"></span></div>
+ <div id="certOpen" hidden>
+  <div class="mkcert"><label for="certName" class="sr" style="position:absolute;left:-9999px">השם המלא שלך</label><input id="certName" maxlength="40" placeholder="השם המלא שלך, כפי שיופיע בתעודה" autocomplete="name"><button type="button" class="go" id="certMake">הפקת תעודה</button></div>
+  <div id="certOut"></div>
+ </div>
+</section>
 </main>
 
 <style>
@@ -768,10 +792,49 @@ function paint(){
  document.getElementById('cert').hidden=!done.final;
 }
 function route(){
- let h=location.hash.slice(1);if(!order.includes(h))h='home';
+ let h=location.hash.slice(1);if(!order.includes(h)&&h!=='certificate')h='home';if(h==='certificate')paintCert();
  document.querySelectorAll('section.mod').forEach(s=>s.classList.toggle('show',s.id===h));
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+h;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
 }
+
+function simDone(){try{return JSON.parse(localStorage.getItem('gfSimDone')||'{}')}catch(e){return{}}}
+const CH11=['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11'];
+function paintCert(){
+ const sd=simDone(),items=[];
+ CH11.forEach(k=>{items.push([k,names[k]+' · בוחן',!!done[k]]);items.push([k,names[k]+' · סימולטור',!!sd[k]])});
+ items.push(['final','בוחן מסכם',!!done.final]);
+ const n=items.filter(i=>i[2]).length,all=n===items.length;
+ document.getElementById('certReq').innerHTML=items.map(([k,l,ok])=>`<li><a href="#${k}">${l}</a><span class="st ${ok?'y':'n'}">${ok?'✓ הושלם':'עוד לא'}</span></li>`).join('');
+ document.getElementById('certCount').textContent=`${n} מתוך ${items.length} מטלות`;
+ document.getElementById('certLeft').textContent=`נשארו ${items.length-n} מטלות. כל מטלה שתשלימו תסומן כאן ב-✓.`;
+ document.getElementById('certLocked').hidden=all;document.getElementById('certOpen').hidden=!all;
+ try{const v=localStorage.getItem('gfCertName');if(v&&!document.getElementById('certName').value)document.getElementById('certName').value=v}catch(e){}
+}
+const COURSE='Google Forms מהבסיס ועד למתקדמים';
+async function makeCert(){
+ const nm=document.getElementById('certName').value.trim(),out=document.getElementById('certOut');
+ if(!nm){out.innerHTML='<p style="color:var(--bad);font-weight:700">כתבו קודם את השם המלא.</p>';return}
+ const sd=simDone();if(!CH11.every(k=>done[k]&&sd[k])||!done.final){paintCert();return}
+ try{localStorage.setItem('gfCertName',nm)}catch(e){}
+ out.innerHTML='<p>מכינים את התעודה…</p>';
+ try{await Promise.all(['800 90px Rubik','700 64px Rubik','600 50px Assistant'].map(f=>document.fonts.load(f,'אב')))}catch(e){}
+ const img=new Image();img.src='img/certificate.jpg';
+ await new Promise((ok,no)=>{img.onload=ok;img.onerror=no}).catch(()=>{});
+ const c=document.createElement('canvas');c.width=img.naturalWidth||2336;c.height=img.naturalHeight||1752;const x=c.getContext('2d');
+ x.drawImage(img,0,0,c.width,c.height);x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+ const fit=(t,font,size,max)=>{let s=size;do{x.font=font.replace('S',s+'px')}while(x.measureText(t).width>max&&--s>20);};
+ x.fillStyle='#1b2340';fit(nm,'800 S Rubik, Assistant, sans-serif',92,860);x.fillText(nm,1168,878);
+ x.fillStyle='#8a6a1f';fit(COURSE,'700 S Rubik, Assistant, sans-serif',64,860);x.fillText(COURSE,1168,1138);
+ const d=new Date();const ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+ x.fillStyle='#1b2340';x.direction='ltr';fit(ds,'600 S Assistant, sans-serif',50,270);x.fillText(ds,636,1458);
+ let url='';try{url=c.toDataURL('image/png')}catch(e){}
+ if(!url){out.innerHTML='<p>לא הצלחנו להפיק את התעודה בדפדפן הזה. נסו לפתוח את הקורס בדפדפן אחר.</p>';return}
+ out.innerHTML=`<img src="${url}" alt="תעודת סיום של ${nm.replace(/[<>"&]/g,'')} בקורס ${COURSE}"><div class="certbtns"><a class="go" id="certDl" href="${url}" download="תעודת סיום - קורס Google Forms.png">הורדת התעודה</a><button type="button" class="go alt" id="certPrint">הדפסה</button></div><p class="txt" style="font-size:15px;color:var(--mute)">אם ההורדה לא מתחילה, לחצו לחיצה ימנית על התעודה (או לחיצה ארוכה בטלפון) ובחרו "שמירת תמונה".</p>`;
+ document.getElementById('certPrint').onclick=()=>{try{const w=window.open('','_blank');w.document.write(`<title>תעודת סיום</title><style>@page{size:landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${url}" onload="print()">`);w.document.close()}catch(e){try{print()}catch(_){}}};
+}
+document.getElementById('certMake').onclick=makeCert;
+document.getElementById('certName').addEventListener('keydown',e=>{if(e.key==='Enter')makeCert()});
+
 addEventListener('hashchange',()=>{route();document.querySelector('nav.mods').scrollIntoView()});
 route();paint();
 
